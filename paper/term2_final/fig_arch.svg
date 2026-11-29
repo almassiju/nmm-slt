@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="800" viewBox="0 0 2000 800">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2430"/></marker><marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D23A2E"/></marker></defs>
+<rect x="0" y="0" width="2000" height="800" fill="#ffffff"/>
+<line x1="999.0" y1="28.0" x2="1021.0" y2="28.0" stroke="#2F7BD8" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1004.5" y1="18.5" x2="1015.5" y2="37.5" stroke="#2F7BD8" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1015.5" y1="18.5" x2="1004.5" y2="37.5" stroke="#2F7BD8" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="1010" cy="28" r="2.6" fill="#2F7BD8" stroke="none" stroke-width="1"/>
+<text x="1028" y="36" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#1F2430" font-weight="normal" text-anchor="start" font-style="normal">frozen, pretrained</text>
+<path transform="translate(1272,28) scale(1.0)" d="M0,-13 C7,-5 10,0 9,5 C8,11 3,14 0,14 C-3,14 -8,11 -9,5 C-10,-1 -5,-3 -4,-9 C-2,-5 -1,-3 1,-2 C2,-6 1,-10 0,-13 Z" fill="#F05A28" stroke="#B83A12" stroke-width="1"/>
+<path transform="translate(1272,32) scale(0.5)" d="M0,-10 C5,-3 7,2 5,6 C3,10 -3,10 -5,6 C-7,2 -3,-2 0,-10 Z" fill="#FFC23A"/>
+<text x="1290" y="36" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#1F2430" font-weight="normal" text-anchor="start" font-style="normal">trained from scratch</text>
+<polygon points="1550.0,17.0 1552.9,24.0 1560.5,24.6 1554.7,29.5 1556.5,36.9 1550.0,33.0 1543.5,36.9 1545.3,29.5 1539.5,24.6 1547.1,24.0" fill="#E3A400" stroke="#9C7000" stroke-width="1"/>
+<text x="1568" y="36" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#1F2430" font-weight="normal" text-anchor="start" font-style="normal">proposed</text>
+<rect x="1700" y="18" width="22" height="22" rx="4" fill="#E07B1F" stroke="#E07B1F" stroke-width="1.6" opacity="1"/>
+<text x="1728" y="36" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#E07B1F" font-weight="bold" text-anchor="start" font-style="normal">M</text>
+<rect x="1772" y="18" width="22" height="22" rx="4" fill="#6F55C4" stroke="#6F55C4" stroke-width="1.6" opacity="1"/>
+<text x="1800" y="36" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#6F55C4" font-weight="bold" text-anchor="start" font-style="normal">U</text>
+<rect x="1844" y="18" width="22" height="22" rx="4" fill="#C93A78" stroke="#C93A78" stroke-width="1.6" opacity="1"/>
+<text x="1872" y="36" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#C93A78" font-weight="bold" text-anchor="start" font-style="normal">O</text>
+<rect x="1916" y="18" width="22" height="22" rx="4" fill="#14907F" stroke="#14907F" stroke-width="1.6" opacity="1"/>
+<text x="1944" y="36" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#14907F" font-weight="bold" text-anchor="start" font-style="normal">H</text>
+<rect x="10" y="60" width="380" height="725" rx="18" fill="#F3F5F9" stroke="none" stroke-width="1.6" opacity="1"/>
+<text x="28" y="98" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="29" fill="#1F2430" font-weight="bold" text-anchor="start" font-style="normal">(a) Landmarks</text>
+<rect x="400" y="60" width="400" height="725" rx="18" fill="#F6F3FB" stroke="none" stroke-width="1.6" opacity="1"/>
+<text x="418" y="98" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="29" fill="#1F2430" font-weight="bold" text-anchor="start" font-style="normal">(b) Cue partition</text>
+<rect x="810" y="60" width="330" height="725" rx="18" fill="#F2F7F6" stroke="none" stroke-width="1.6" opacity="1"/>
+<text x="828" y="98" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="29" fill="#1F2430" font-weight="bold" text-anchor="start" font-style="normal">(c) Stream encoders</text>
+<rect x="1150" y="60" width="420" height="725" rx="18" fill="#FFF8E8" stroke="none" stroke-width="1.6" opacity="1"/>
+<text x="1168" y="98" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="29" fill="#1F2430" font-weight="bold" text-anchor="start" font-style="normal">(d) Cue-gated fusion</text>
+<rect x="1580" y="60" width="410" height="725" rx="18" fill="#F9F2F0" stroke="none" stroke-width="1.6" opacity="1"/>
+<text x="1598" y="98" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="29" fill="#1F2430" font-weight="bold" text-anchor="start" font-style="normal">(e) Translation</text>
+<polygon points="1480.0,75.0 1483.4,83.3 1492.4,84.0 1485.6,89.8 1487.6,98.5 1480.0,93.8 1472.4,98.5 1474.4,89.8 1467.6,84.0 1476.6,83.3" fill="#E3A400" stroke="#9C7000" stroke-width="1"/>
+<rect x="106" y="122" width="200" height="235" rx="4" fill="#C9CCD3" stroke="#8A8F9A" stroke-width="1.2" opacity="1"/>
+<rect x="88" y="136" width="200" height="235" rx="4" fill="#C9CCD3" stroke="#8A8F9A" stroke-width="1.2" opacity="1"/>
+<rect x="70" y="150" width="200" height="235" rx="4" fill="#B9BDC6" stroke="#6D7280" stroke-width="1.4" opacity="1"/>
+<path d="M92.0,385 C94.0,300 115.0,278 148.0,274 L192.0,274 C225.0,278 246.0,300 248.0,385 Z" fill="#2B2F38"/>
+<rect x="159.0" y="250" width="22" height="28" fill="#D8A383"/>
+<ellipse cx="170.0" cy="222" rx="31" ry="38" fill="#E2B192"/>
+<path d="M138.0,216 C140.0,175 200.0,175 202.0,216 C190.0,198 150.0,198 138.0,216 Z" fill="#3A2A22"/>
+<path d="M110.0,300 C90.0,340 100.0,300 112.0,262" stroke="#2B2F38" stroke-width="20" fill="none" stroke-linecap="round"/>
+<path d="M230.0,300 C240.0,350 200.0,335 180.0,320" stroke="#2B2F38" stroke-width="20" fill="none" stroke-linecap="round"/>
+<ellipse cx="114.0" cy="250" rx="13" ry="17" fill="#E2B192"/>
+<ellipse cx="174.0" cy="320" rx="16" ry="12" fill="#E2B192"/>
+<polyline points="114.0,264.0 116.2,258.7 122.6,253.3 129.0,248.0 135.3,242.6" stroke="#E07B1F" stroke-width="1.6" fill="none"/>
+<polyline points="114.0,264.0 115.4,256.5 119.0,248.9 122.5,241.4 126.0,233.8" stroke="#E07B1F" stroke-width="1.6" fill="none"/>
+<polyline points="114.0,264.0 114.0,255.7 114.0,247.4 114.0,239.0 114.0,230.7" stroke="#E07B1F" stroke-width="1.6" fill="none"/>
+<polyline points="114.0,264.0 112.6,256.5 109.0,248.9 105.5,241.4 102.0,233.8" stroke="#E07B1F" stroke-width="1.6" fill="none"/>
+<polyline points="114.0,264.0 111.8,258.7 105.4,253.3 99.0,248.0 92.7,242.6" stroke="#E07B1F" stroke-width="1.6" fill="none"/>
+<circle cx="114.0" cy="264" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="116.2134897667499" cy="258.652007087408" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="122.5869795334998" cy="253.304014174816" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="128.96046930024968" cy="247.95602126222397" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="135.3339590669996" cy="242.60802834963198" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="115.43618393768261" cy="256.4595192118551" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="118.95236787536524" cy="248.91903842371013" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="122.46855181304785" cy="241.37855763556522" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="125.98473575073048" cy="233.8380768474203" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="114.0" cy="255.68" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="114.0" cy="247.36" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="114.0" cy="239.04" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="114.0" cy="230.72" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="112.56381606231739" cy="256.4595192118551" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="109.04763212463476" cy="248.91903842371013" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="105.53144818695215" cy="241.37855763556522" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="102.01526424926952" cy="233.8380768474203" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="111.7865102332501" cy="258.652007087408" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="105.4130204665002" cy="253.304014174816" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="99.03953069975032" cy="247.95602126222397" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="92.66604093300042" cy="242.60802834963198" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<polyline points="174.0,328.0 167.5,320.8 164.9,313.6 162.3,306.3 159.7,299.1" stroke="#E07B1F" stroke-width="1.6" fill="none"/>
+<polyline points="174.0,328.0 166.6,322.6 161.2,317.1 155.8,311.7 150.4,306.3" stroke="#E07B1F" stroke-width="1.6" fill="none"/>
+<polyline points="174.0,328.0 166.8,325.4 159.6,322.7 152.3,320.1 145.1,317.5" stroke="#E07B1F" stroke-width="1.6" fill="none"/>
+<polyline points="174.0,328.0 168.3,328.7 160.6,329.3 153.0,330.0 145.3,330.7" stroke="#E07B1F" stroke-width="1.6" fill="none"/>
+<polyline points="174.0,328.0 171.2,331.8 164.5,335.7 157.9,339.5 151.2,343.4" stroke="#E07B1F" stroke-width="1.6" fill="none"/>
+<circle cx="174.0" cy="328" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="167.53328529925886" cy="320.7831606723642" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="164.90657059851773" cy="313.56632134472846" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="162.2798558977766" cy="306.34948201709267" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="159.65314119703547" cy="299.1326426894569" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="166.6494199204873" cy="322.5694199204873" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="161.21883984097462" cy="317.13883984097464" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="155.78825976146194" cy="311.70825976146193" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="150.35767968194926" cy="306.2776796819493" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="166.78316067236423" cy="325.37328529925884" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="159.56632134472844" cy="322.74657059851774" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="152.34948201709267" cy="320.1198558977766" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="145.1326426894569" cy="317.49314119703547" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="168.26922471865538" cy="328.66935610430204" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="160.6184494373108" cy="329.338712208604" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="152.96767415596617" cy="330.00806831290606" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="145.3168988746216" cy="330.67742441720804" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="171.1889248989355" cy="331.84" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="164.53784979787102" cy="335.68" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="157.88677469680653" cy="339.52" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="151.23569959574203" cy="343.36" r="2.2" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="125.0" cy="285" r="3.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="215.0" cy="285" r="3.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="102.0" cy="300" r="3.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="236.0" cy="328" r="3.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="148.0" cy="210" r="1.8" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="174.0" cy="210" r="1.8" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="151.6" cy="208" r="1.8" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="177.6" cy="208" r="1.8" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="155.2" cy="210" r="1.8" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="181.2" cy="210" r="1.8" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="158.8" cy="210" r="1.8" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="184.8" cy="210" r="1.8" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="162.4" cy="208" r="1.8" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="188.4" cy="208" r="1.8" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="166.0" cy="210" r="1.8" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="192.0" cy="210" r="1.8" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="152.0" cy="218" r="1.6" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="176.0" cy="218" r="1.6" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="155.0" cy="218" r="1.6" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="179.0" cy="218" r="1.6" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="158.0" cy="218" r="1.6" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="182.0" cy="218" r="1.6" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="161.0" cy="218" r="1.6" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="185.0" cy="218" r="1.6" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="164.0" cy="218" r="1.6" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="188.0" cy="218" r="1.6" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<circle cx="182.0" cy="243.0" r="1.6" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="180.39230484541326" cy="245.5" r="1.6" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="176.0" cy="247.33012701892218" r="1.6" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="170.0" cy="248.0" r="1.6" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="164.0" cy="247.33012701892218" r="1.6" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="159.60769515458674" cy="245.5" r="1.6" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="158.0" cy="243.0" r="1.6" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="159.60769515458674" cy="240.5" r="1.6" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="164.0" cy="238.66987298107782" r="1.6" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="170.0" cy="238.0" r="1.6" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="176.0" cy="238.66987298107782" r="1.6" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="180.39230484541326" cy="240.5" r="1.6" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="141.80922137642276" cy="216.37131512692727" r="1.5" fill="#14907F" stroke="none" stroke-width="1"/>
+<circle cx="140.11415905724763" cy="230.96329525342037" r="1.5" fill="#14907F" stroke="none" stroke-width="1"/>
+<circle cx="144.01923788646684" cy="245.0" r="1.5" fill="#14907F" stroke="none" stroke-width="1"/>
+<circle cx="152.79270690946862" cy="255.8511695058257" r="1.5" fill="#14907F" stroke="none" stroke-width="1"/>
+<circle cx="164.7905546699921" cy="261.4834636024151" r="1.5" fill="#14907F" stroke="none" stroke-width="1"/>
+<circle cx="177.7645713530756" cy="260.8414780938283" r="1.5" fill="#14907F" stroke="none" stroke-width="1"/>
+<circle cx="189.28362829059617" cy="254.04551106604526" r="1.5" fill="#14907F" stroke="none" stroke-width="1"/>
+<circle cx="197.1892336110995" cy="242.3690208991838" r="1.5" fill="#14907F" stroke="none" stroke-width="1"/>
+<circle cx="200.0" cy="228.0" r="1.5" fill="#14907F" stroke="none" stroke-width="1"/>
+<circle cx="170.0" cy="230" r="2" fill="#14907F" stroke="none" stroke-width="1"/>
+<text x="170.0" y="415" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="middle" font-style="normal">T frames, 210×260, 25 fps</text>
+<line x1="170.0" y1="425" x2="170.0" y2="448" stroke="#1F2430" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="40" y="450" width="320" height="112" rx="10" fill="#fff" stroke="#2F7BD8" stroke-width="2" stroke-dasharray="7 5" opacity="1"/>
+<line x1="327.0" y1="470.0" x2="349.0" y2="470.0" stroke="#2F7BD8" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="332.5" y1="460.5" x2="343.5" y2="479.5" stroke="#2F7BD8" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="343.5" y1="460.5" x2="332.5" y2="479.5" stroke="#2F7BD8" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="338" cy="470" r="2.6" fill="#2F7BD8" stroke="none" stroke-width="1"/>
+<text x="195" y="485" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="25" fill="#1F2430" font-weight="bold" text-anchor="middle" font-style="normal">MediaPipe Holistic</text>
+<text x="200" y="515" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="middle" font-style="normal">33 body, 2×21 hand,</text>
+<text x="200" y="541" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="middle" font-style="normal">478 face points (3-D)</text>
+<line x1="200" y1="564" x2="200" y2="596" stroke="#1F2430" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="40" y="598" width="320" height="112" rx="10" fill="#fff" stroke="#1F2430" stroke-width="1.4" opacity="1"/>
+<text x="200" y="632" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="24" fill="#1F2430" font-weight="bold" text-anchor="middle" font-style="normal">Normalise and pad</text>
+<text x="200" y="660" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="middle" font-style="normal">shoulder origin, scale</text>
+<text x="200" y="686" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="middle" font-style="normal">missing → 0 + mask</text>
+<text x="200" y="748" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="middle" font-style="italic">no trainable parameters</text>
+<path d="M362,650 L392,650" stroke="#1F2430" stroke-width="2" fill="none"/>
+<rect x="420" y="125" width="360" height="95" rx="10" fill="#fff" stroke="#E07B1F" stroke-width="2.2" opacity="1"/>
+<text x="436" y="156" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="25" fill="#E07B1F" font-weight="bold" text-anchor="start" font-style="normal">Manual  M</text>
+<text x="436" y="184" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">42 hand, 6 arm points</text>
+<text x="436" y="208" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">+ velocities</text>
+<polyline points="740.0,198.0 742.9,191.0 751.2,184.0 759.6,177.0 767.9,170.0" stroke="#E07B1F" stroke-width="1.8" fill="none"/>
+<polyline points="740.0,198.0 741.9,188.1 746.5,178.3 751.1,168.4 755.7,158.6" stroke="#E07B1F" stroke-width="1.8" fill="none"/>
+<polyline points="740.0,198.0 740.0,187.1 740.0,176.2 740.0,165.4 740.0,154.5" stroke="#E07B1F" stroke-width="1.8" fill="none"/>
+<polyline points="740.0,198.0 738.1,188.1 733.5,178.3 728.9,168.4 724.3,158.6" stroke="#E07B1F" stroke-width="1.8" fill="none"/>
+<polyline points="740.0,198.0 737.1,191.0 728.8,184.0 720.4,177.0 712.1,170.0" stroke="#E07B1F" stroke-width="1.8" fill="none"/>
+<circle cx="740" cy="198" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="742.8945635411345" cy="191.00647080661045" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="751.229127082269" cy="184.0129416132209" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="759.5636906234034" cy="177.01941241983135" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="767.8982541645379" cy="170.0258832264418" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="741.8780866877388" cy="188.13937127704125" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="746.4761733754776" cy="178.2787425540825" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="751.0742600632165" cy="168.41811383112375" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="755.6723467509553" cy="158.557485108165" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="740.0" cy="187.12" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="740.0" cy="176.24" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="740.0" cy="165.36" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="740.0" cy="154.48" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="738.1219133122612" cy="188.13937127704125" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="733.5238266245224" cy="178.2787425540825" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="728.9257399367835" cy="168.41811383112375" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="724.3276532490447" cy="158.557485108165" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="737.1054364588655" cy="191.00647080661045" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="728.770872917731" cy="184.0129416132209" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="720.4363093765966" cy="177.01941241983135" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<circle cx="712.1017458354621" cy="170.0258832264418" r="2.4" fill="#E07B1F" stroke="none" stroke-width="1"/>
+<path d="M392,650 L392,172 L418,172" stroke="#1F2430" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="420" y="240" width="360" height="72" rx="10" fill="#fff" stroke="#1F2430" stroke-width="1.6" opacity="1"/>
+<text x="436" y="270" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#1F2430" font-weight="bold" text-anchor="start" font-style="normal">Rigid Procrustes fit</text>
+<text x="436" y="297" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">face mesh → mean face</text>
+<path d="M392,276 L418,276" stroke="#1F2430" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="420" y="335" width="360" height="92" rx="10" fill="#fff" stroke="#14907F" stroke-width="2.2" opacity="1"/>
+<text x="436" y="365" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="25" fill="#14907F" font-weight="bold" text-anchor="start" font-style="normal">Head pose  H</text>
+<text x="436" y="392" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">yaw, pitch, roll</text>
+<text x="436" y="416" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">+ translation</text>
+<polyline points="670.0,380.0 672.0,381.1 674.0,382.3 676.0,383.3 678.0,384.3 680.0,385.2 682.0,386.0 684.0,386.7 686.0,387.3 688.0,387.7 690.0,387.9 692.0,388.0 694.0,387.9 696.0,387.7 698.0,387.3 700.0,386.7 702.0,386.0 704.0,385.2 706.0,384.3 708.0,383.3 710.0,382.2 712.0,381.1 714.0,380.0 716.0,378.9 718.0,377.7 720.0,376.7 722.0,375.7 724.0,374.8 726.0,373.9 728.0,373.3 730.0,372.7 732.0,372.3 734.0,372.1 736.0,372.0 738.0,372.1 740.0,372.3 742.0,372.7 744.0,373.3 746.0,374.0 748.0,374.8 750.0,375.7 752.0,376.7 754.0,377.8 756.0,378.9 758.0,380.0 760.0,381.2 762.0,382.3 764.0,383.3 766.0,384.3 768.0,385.3" stroke="#14907F" stroke-width="2" fill="none"/>
+<polyline points="670.0,396.9 672.0,396.7 674.0,396.3 676.0,395.8 678.0,395.1 680.0,394.3 682.0,393.4 684.0,392.4 686.0,391.4 688.0,390.2 690.0,389.1 692.0,388.0 694.0,386.8 696.0,385.8 698.0,384.8 700.0,383.8 702.0,383.0 704.0,382.3 706.0,381.8 708.0,381.4 710.0,381.1 712.0,381.0 714.0,381.1 716.0,381.3 718.0,381.7 720.0,382.2 722.0,382.9 724.0,383.7 726.0,384.6 728.0,385.6 730.0,386.7 732.0,387.8 734.0,388.9 736.0,390.0 738.0,391.2 740.0,392.2 742.0,393.2 744.0,394.2 746.0,395.0 748.0,395.7 750.0,396.2 752.0,396.7 754.0,396.9 756.0,397.0 758.0,396.9 760.0,396.7 762.0,396.3 764.0,395.8 766.0,395.1 768.0,394.3" stroke="#4BB8A9" stroke-width="2" fill="none"/>
+<polyline points="670.0,398.3 672.0,397.2 674.0,396.1 676.0,395.0 678.0,394.0 680.0,393.0 682.0,392.2 684.0,391.5 686.0,390.9 688.0,390.4 690.0,390.1 692.0,390.0 694.0,390.0 696.0,390.2 698.0,390.6 700.0,391.1 702.0,391.7 704.0,392.5 706.0,393.4 708.0,394.4 710.0,395.4 712.0,396.5 714.0,397.7 716.0,398.8 718.0,399.9 720.0,401.0 722.0,402.1 724.0,403.0 726.0,403.8 728.0,404.6 730.0,405.1 732.0,405.6 734.0,405.9 736.0,406.0 738.0,406.0 740.0,405.8 742.0,405.4 744.0,404.9 746.0,404.2 748.0,403.5 750.0,402.6 752.0,401.6 754.0,400.6 756.0,399.4 758.0,398.3 760.0,397.2 762.0,396.0 764.0,395.0 766.0,393.9 768.0,393.0" stroke="#0B5E53" stroke-width="2" fill="none"/>
+<rect x="420" y="450" width="360" height="100" rx="10" fill="#fff" stroke="#6F55C4" stroke-width="2.2" opacity="1"/>
+<text x="436" y="480" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="25" fill="#6F55C4" font-weight="bold" text-anchor="start" font-style="normal">Upper face  U</text>
+<text x="436" y="508" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">brows, eyelids,</text>
+<text x="436" y="532" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">irises (head frame)</text>
+<path d="M682,486 Q699,474 716,486" stroke="#6F55C4" stroke-width="3" fill="none"/>
+<ellipse cx="699" cy="503" rx="15" ry="7" fill="none" stroke="#6F55C4" stroke-width="2"/>
+<circle cx="699" cy="503" r="4" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<path d="M734,486 Q751,474 768,486" stroke="#6F55C4" stroke-width="3" fill="none"/>
+<ellipse cx="751" cy="503" rx="15" ry="7" fill="none" stroke="#6F55C4" stroke-width="2"/>
+<circle cx="751" cy="503" r="4" fill="#6F55C4" stroke="none" stroke-width="1"/>
+<rect x="420" y="573" width="360" height="100" rx="10" fill="#fff" stroke="#C93A78" stroke-width="2.2" opacity="1"/>
+<text x="436" y="603" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="25" fill="#C93A78" font-weight="bold" text-anchor="start" font-style="normal">Mouth  O</text>
+<text x="436" y="631" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">40 lip points</text>
+<text x="436" y="655" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">(head frame)</text>
+<path d="M690,623 Q725,600 760,623 Q725,652 690,623 Z" fill="none" stroke="#C93A78" stroke-width="2.4"/>
+<circle cx="758.0" cy="624.0" r="2.2" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="754.7319726407799" cy="629.6404886085282" r="2.2" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="745.5751634613382" cy="634.1638092720843" r="2.2" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="732.3431908205583" cy="636.6740628583638" r="2.2" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="717.6568091794417" cy="636.6740628583638" r="2.2" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="704.4248365386618" cy="634.1638092720843" r="2.2" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="695.2680273592201" cy="629.6404886085282" r="2.2" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="692.0" cy="624.0" r="2.2" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="695.2680273592201" cy="618.3595113914718" r="2.2" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="704.4248365386618" cy="613.8361907279157" r="2.2" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="717.6568091794417" cy="611.3259371416362" r="2.2" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="732.3431908205583" cy="611.3259371416362" r="2.2" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="745.5751634613382" cy="613.8361907279157" r="2.2" fill="#C93A78" stroke="none" stroke-width="1"/>
+<circle cx="754.7319726407799" cy="618.3595113914718" r="2.2" fill="#C93A78" stroke="none" stroke-width="1"/>
+<line x1="600" y1="313" x2="600" y2="333" stroke="#1F2430" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M420,300 L410,300 L410,620" stroke="#1F2430" stroke-width="2" fill="none"/>
+<line x1="410" y1="470" x2="419" y2="470" stroke="#1F2430" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="410" y1="620" x2="419" y2="620" stroke="#1F2430" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="438" y="715" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="italic">expression separated from</text>
+<text x="438" y="740" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="italic">head motion; no parameters</text>
+<rect x="832" y="125" width="255" height="100" rx="10" fill="#fff" stroke="#E07B1F" stroke-width="2.4" opacity="1"/>
+<rect x="832" y="125" width="10" height="100" rx="3" fill="#E07B1F"/>
+<text x="854" y="157" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#1F2430" font-weight="bold" text-anchor="start" font-style="normal">Manual enc.</text>
+<text x="854" y="183" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">1-D conv ×2</text>
+<text x="854" y="207" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">Transformer ×4</text>
+<path transform="translate(1067,145) scale(0.9)" d="M0,-13 C7,-5 10,0 9,5 C8,11 3,14 0,14 C-3,14 -8,11 -9,5 C-10,-1 -5,-3 -4,-9 C-2,-5 -1,-3 1,-2 C2,-6 1,-10 0,-13 Z" fill="#F05A28" stroke="#B83A12" stroke-width="1"/>
+<path transform="translate(1067,149) scale(0.45)" d="M0,-10 C5,-3 7,2 5,6 C3,10 -3,10 -5,6 C-7,2 -3,-2 0,-10 Z" fill="#FFC23A"/>
+<rect x="832" y="340" width="255" height="92" rx="10" fill="#fff" stroke="#14907F" stroke-width="2.4" opacity="1"/>
+<rect x="832" y="340" width="10" height="92" rx="3" fill="#14907F"/>
+<text x="854" y="372" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#1F2430" font-weight="bold" text-anchor="start" font-style="normal">Head enc.</text>
+<text x="854" y="398" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">1-D conv ×2</text>
+<text x="854" y="422" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">Transformer ×1</text>
+<path transform="translate(1067,360) scale(0.9)" d="M0,-13 C7,-5 10,0 9,5 C8,11 3,14 0,14 C-3,14 -8,11 -9,5 C-10,-1 -5,-3 -4,-9 C-2,-5 -1,-3 1,-2 C2,-6 1,-10 0,-13 Z" fill="#F05A28" stroke="#B83A12" stroke-width="1"/>
+<path transform="translate(1067,364) scale(0.45)" d="M0,-10 C5,-3 7,2 5,6 C3,10 -3,10 -5,6 C-7,2 -3,-2 0,-10 Z" fill="#FFC23A"/>
+<text x="1102" y="378.0" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#14907F" font-weight="bold" text-anchor="start" font-style="normal"><tspan font-style='italic'>h</tspan><tspan font-size='15' baseline-shift='sub'>1:T'</tspan></text>
+<rect x="832" y="458" width="255" height="92" rx="10" fill="#fff" stroke="#6F55C4" stroke-width="2.4" opacity="1"/>
+<rect x="832" y="458" width="10" height="92" rx="3" fill="#6F55C4"/>
+<text x="854" y="490" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#1F2430" font-weight="bold" text-anchor="start" font-style="normal">Upper-face enc.</text>
+<text x="854" y="516" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">1-D conv ×2</text>
+<text x="854" y="540" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">Transformer ×1</text>
+<path transform="translate(1067,478) scale(0.9)" d="M0,-13 C7,-5 10,0 9,5 C8,11 3,14 0,14 C-3,14 -8,11 -9,5 C-10,-1 -5,-3 -4,-9 C-2,-5 -1,-3 1,-2 C2,-6 1,-10 0,-13 Z" fill="#F05A28" stroke="#B83A12" stroke-width="1"/>
+<path transform="translate(1067,482) scale(0.45)" d="M0,-10 C5,-3 7,2 5,6 C3,10 -3,10 -5,6 C-7,2 -3,-2 0,-10 Z" fill="#FFC23A"/>
+<text x="1102" y="496.0" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#6F55C4" font-weight="bold" text-anchor="start" font-style="normal"><tspan font-style='italic'>u</tspan><tspan font-size='15' baseline-shift='sub'>1:T'</tspan></text>
+<rect x="832" y="576" width="255" height="92" rx="10" fill="#fff" stroke="#C93A78" stroke-width="2.4" opacity="1"/>
+<rect x="832" y="576" width="10" height="92" rx="3" fill="#C93A78"/>
+<text x="854" y="608" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#1F2430" font-weight="bold" text-anchor="start" font-style="normal">Mouth enc.</text>
+<text x="854" y="634" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">1-D conv ×2</text>
+<text x="854" y="658" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">Transformer ×1</text>
+<path transform="translate(1067,596) scale(0.9)" d="M0,-13 C7,-5 10,0 9,5 C8,11 3,14 0,14 C-3,14 -8,11 -9,5 C-10,-1 -5,-3 -4,-9 C-2,-5 -1,-3 1,-2 C2,-6 1,-10 0,-13 Z" fill="#F05A28" stroke="#B83A12" stroke-width="1"/>
+<path transform="translate(1067,600) scale(0.45)" d="M0,-10 C5,-3 7,2 5,6 C3,10 -3,10 -5,6 C-7,2 -3,-2 0,-10 Z" fill="#FFC23A"/>
+<text x="1102" y="614.0" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#C93A78" font-weight="bold" text-anchor="start" font-style="normal"><tspan font-style='italic'>o</tspan><tspan font-size='15' baseline-shift='sub'>1:T'</tspan></text>
+<line x1="782" y1="172" x2="828" y2="172" stroke="#1F2430" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="782" y1="381" x2="828" y2="386" stroke="#1F2430" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="782" y1="500" x2="828" y2="504" stroke="#1F2430" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="782" y1="623" x2="828" y2="622" stroke="#1F2430" stroke-width="2" marker-end="url(#arr)"/>
+<text x="836" y="715" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="italic">cue dropout p = 0.2</text>
+<text x="836" y="740" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="italic">(training only)</text>
+<line x1="1090" y1="165" x2="1550" y2="165" stroke="#E07B1F" stroke-width="3"/>
+<line x1="1192" y1="165" x2="1192" y2="566" stroke="#E07B1F" stroke-width="1.8"/>
+<text x="1210" y="155" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#E07B1F" font-weight="bold" text-anchor="start" font-style="italic">m<tspan font-size='14' baseline-shift='sub'>t</tspan>  (query)</text>
+<rect x="1210" y="262" width="175" height="76" rx="10" fill="#fff" stroke="#14907F" stroke-width="2.2" opacity="1"/>
+<text x="1290" y="294" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#1F2430" font-weight="bold" text-anchor="middle" font-style="normal">Cross-attn</text>
+<text x="1290" y="322" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" fill="#5B6170" font-weight="normal" text-anchor="middle" font-style="normal">K = V = h</text>
+<path transform="translate(1370,278) scale(0.75)" d="M0,-13 C7,-5 10,0 9,5 C8,11 3,14 0,14 C-3,14 -8,11 -9,5 C-10,-1 -5,-3 -4,-9 C-2,-5 -1,-3 1,-2 C2,-6 1,-10 0,-13 Z" fill="#F05A28" stroke="#B83A12" stroke-width="1"/>
+<path transform="translate(1370,282) scale(0.375)" d="M0,-10 C5,-3 7,2 5,6 C3,10 -3,10 -5,6 C-7,2 -3,-2 0,-10 Z" fill="#FFC23A"/>
+<line x1="1125" y1="386" x2="1208" y2="320" stroke="#14907F" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="1192" y1="286" x2="1208" y2="286" stroke="#E07B1F" stroke-width="1.8" marker-end="url(#arr)"/>
+<circle cx="1450" cy="300" r="22" fill="#fff" stroke="#E3A400" stroke-width="2.6"/>
+<text x="1450" y="306" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="25" fill="#1F2430" font-weight="bold" text-anchor="middle" font-style="normal">σ</text>
+<text x="1450" y="266" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#1F2430" font-weight="normal" text-anchor="middle" font-style="italic">g<tspan font-size='15' baseline-shift='sub'>H,t</tspan></text>
+<line x1="1387" y1="300" x2="1426" y2="300" stroke="#14907F" stroke-width="2" marker-end="url(#arr)"/>
+<circle cx="1515" cy="300" r="15" fill="#fff" stroke="#1F2430" stroke-width="2"/>
+<text x="1515" y="306" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="25" fill="#1F2430" font-weight="bold" text-anchor="middle" font-style="normal">×</text>
+<line x1="1472" y1="300" x2="1498" y2="300" stroke="#1F2430" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1385,328 C1470,345 1500,340 1513,317" stroke="#14907F" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<path d="M1530,300 C1548,300 1550,260 1550,226" stroke="#1F2430" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<rect x="1210" y="402" width="175" height="76" rx="10" fill="#fff" stroke="#6F55C4" stroke-width="2.2" opacity="1"/>
+<text x="1290" y="434" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#1F2430" font-weight="bold" text-anchor="middle" font-style="normal">Cross-attn</text>
+<text x="1290" y="462" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" fill="#5B6170" font-weight="normal" text-anchor="middle" font-style="normal">K = V = u</text>
+<path transform="translate(1370,418) scale(0.75)" d="M0,-13 C7,-5 10,0 9,5 C8,11 3,14 0,14 C-3,14 -8,11 -9,5 C-10,-1 -5,-3 -4,-9 C-2,-5 -1,-3 1,-2 C2,-6 1,-10 0,-13 Z" fill="#F05A28" stroke="#B83A12" stroke-width="1"/>
+<path transform="translate(1370,422) scale(0.375)" d="M0,-10 C5,-3 7,2 5,6 C3,10 -3,10 -5,6 C-7,2 -3,-2 0,-10 Z" fill="#FFC23A"/>
+<line x1="1125" y1="504" x2="1208" y2="460" stroke="#6F55C4" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="1192" y1="426" x2="1208" y2="426" stroke="#E07B1F" stroke-width="1.8" marker-end="url(#arr)"/>
+<circle cx="1450" cy="440" r="22" fill="#fff" stroke="#E3A400" stroke-width="2.6"/>
+<text x="1450" y="446" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="25" fill="#1F2430" font-weight="bold" text-anchor="middle" font-style="normal">σ</text>
+<text x="1450" y="406" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#1F2430" font-weight="normal" text-anchor="middle" font-style="italic">g<tspan font-size='15' baseline-shift='sub'>U,t</tspan></text>
+<line x1="1387" y1="440" x2="1426" y2="440" stroke="#6F55C4" stroke-width="2" marker-end="url(#arr)"/>
+<circle cx="1515" cy="440" r="15" fill="#fff" stroke="#1F2430" stroke-width="2"/>
+<text x="1515" y="446" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="25" fill="#1F2430" font-weight="bold" text-anchor="middle" font-style="normal">×</text>
+<line x1="1472" y1="440" x2="1498" y2="440" stroke="#1F2430" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1385,468 C1470,485 1500,480 1513,457" stroke="#6F55C4" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<path d="M1530,440 C1548,440 1550,400 1550,226" stroke="#1F2430" stroke-width="1.6" fill="none"/>
+<rect x="1210" y="542" width="175" height="76" rx="10" fill="#fff" stroke="#C93A78" stroke-width="2.2" opacity="1"/>
+<text x="1290" y="574" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#1F2430" font-weight="bold" text-anchor="middle" font-style="normal">Cross-attn</text>
+<text x="1290" y="602" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" fill="#5B6170" font-weight="normal" text-anchor="middle" font-style="normal">K = V = o</text>
+<path transform="translate(1370,558) scale(0.75)" d="M0,-13 C7,-5 10,0 9,5 C8,11 3,14 0,14 C-3,14 -8,11 -9,5 C-10,-1 -5,-3 -4,-9 C-2,-5 -1,-3 1,-2 C2,-6 1,-10 0,-13 Z" fill="#F05A28" stroke="#B83A12" stroke-width="1"/>
+<path transform="translate(1370,562) scale(0.375)" d="M0,-10 C5,-3 7,2 5,6 C3,10 -3,10 -5,6 C-7,2 -3,-2 0,-10 Z" fill="#FFC23A"/>
+<line x1="1125" y1="622" x2="1208" y2="600" stroke="#C93A78" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="1192" y1="566" x2="1208" y2="566" stroke="#E07B1F" stroke-width="1.8" marker-end="url(#arr)"/>
+<circle cx="1450" cy="580" r="22" fill="#fff" stroke="#E3A400" stroke-width="2.6"/>
+<text x="1450" y="586" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="25" fill="#1F2430" font-weight="bold" text-anchor="middle" font-style="normal">σ</text>
+<text x="1450" y="546" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#1F2430" font-weight="normal" text-anchor="middle" font-style="italic">g<tspan font-size='15' baseline-shift='sub'>O,t</tspan></text>
+<line x1="1387" y1="580" x2="1426" y2="580" stroke="#C93A78" stroke-width="2" marker-end="url(#arr)"/>
+<circle cx="1515" cy="580" r="15" fill="#fff" stroke="#1F2430" stroke-width="2"/>
+<text x="1515" y="586" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="25" fill="#1F2430" font-weight="bold" text-anchor="middle" font-style="normal">×</text>
+<line x1="1472" y1="580" x2="1498" y2="580" stroke="#1F2430" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M1385,608 C1470,625 1500,620 1513,597" stroke="#C93A78" stroke-width="1.6" fill="none" marker-end="url(#arr)"/>
+<path d="M1530,580 C1548,580 1550,540 1550,226" stroke="#1F2430" stroke-width="1.6" fill="none"/>
+<circle cx="1550" cy="205" r="18" fill="#fff" stroke="#1F2430" stroke-width="2.2"/>
+<text x="1550" y="212" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="29" fill="#1F2430" font-weight="bold" text-anchor="middle" font-style="normal">+</text>
+<line x1="1550" y1="168" x2="1550" y2="185" stroke="#1F2430" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1190" y="650" width="385" height="120" rx="10" fill="#fff" stroke="#E3A400" stroke-width="2.2" stroke-dasharray="8 5" opacity="1"/>
+<text x="1382" y="688" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="25" fill="#1F2430" font-weight="bold" text-anchor="middle" font-style="normal"><tspan font-style='italic'>f</tspan><tspan font-size='15' baseline-shift='sub'>t</tspan> = <tspan font-style='italic'>m</tspan><tspan font-size='15' baseline-shift='sub'>t</tspan> + Σ<tspan font-size='15' baseline-shift='sub'>c</tspan> <tspan font-style='italic'>g</tspan><tspan font-size='15' baseline-shift='sub'>c,t</tspan> · <tspan font-style='italic'>a</tspan><tspan font-size='15' baseline-shift='sub'>c,t</tspan></text>
+<text x="1382" y="728" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="middle" font-style="normal">a: cross-attention output</text>
+<text x="1382" y="752" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="middle" font-style="italic">gates logged for analysis</text>
+<line x1="1568" y1="205" x2="1618" y2="205" stroke="#1F2430" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1620" y="150" width="360" height="110" rx="10" fill="#fff" stroke="#1F2430" stroke-width="2" opacity="1"/>
+<text x="1640" y="185" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="24" fill="#1F2430" font-weight="bold" text-anchor="start" font-style="normal">Temporal encoder</text>
+<text x="1640" y="215" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">Transformer ×2</text>
+<text x="1640" y="240" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">over fused sequence</text>
+<path transform="translate(1958,172) scale(0.9)" d="M0,-13 C7,-5 10,0 9,5 C8,11 3,14 0,14 C-3,14 -8,11 -9,5 C-10,-1 -5,-3 -4,-9 C-2,-5 -1,-3 1,-2 C2,-6 1,-10 0,-13 Z" fill="#F05A28" stroke="#B83A12" stroke-width="1"/>
+<path transform="translate(1958,176) scale(0.45)" d="M0,-10 C5,-3 7,2 5,6 C3,10 -3,10 -5,6 C-7,2 -3,-2 0,-10 Z" fill="#FFC23A"/>
+<line x1="1800" y1="262" x2="1800" y2="310" stroke="#1F2430" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1620" y="312" width="360" height="128" rx="10" fill="#fff" stroke="#1F2430" stroke-width="2" opacity="1"/>
+<text x="1640" y="347" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="24" fill="#1F2430" font-weight="bold" text-anchor="start" font-style="normal">Text decoder</text>
+<text x="1640" y="376" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">Transformer ×3</text>
+<text x="1640" y="400" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">word-level vocabulary</text>
+<text x="1640" y="424" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="start" font-style="normal">beam search, width 4</text>
+<path transform="translate(1958,334) scale(0.9)" d="M0,-13 C7,-5 10,0 9,5 C8,11 3,14 0,14 C-3,14 -8,11 -9,5 C-10,-1 -5,-3 -4,-9 C-2,-5 -1,-3 1,-2 C2,-6 1,-10 0,-13 Z" fill="#F05A28" stroke="#B83A12" stroke-width="1"/>
+<path transform="translate(1958,338) scale(0.45)" d="M0,-10 C5,-3 7,2 5,6 C3,10 -3,10 -5,6 C-7,2 -3,-2 0,-10 Z" fill="#FFC23A"/>
+<line x1="1800" y1="442" x2="1800" y2="478" stroke="#1F2430" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1620" y="480" width="360" height="80" rx="10" fill="#fff" stroke="#5B6170" stroke-width="1.4" stroke-dasharray="4 4" opacity="1"/>
+<text x="1800" y="512" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="23" fill="#1F2430" font-weight="normal" text-anchor="middle" font-style="italic">„morgen im norden regen“</text>
+<text x="1800" y="542" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" fill="#5B6170" font-weight="normal" text-anchor="middle" font-style="normal">output ŷ (illustrative)</text>
+<line x1="1800" y1="562" x2="1800" y2="606" stroke="#1F2430" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1620" y="602" width="360" height="116" rx="10" fill="#fff" stroke="#D23A2E" stroke-width="2.4" opacity="1"/>
+<text x="1800" y="640" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="25" fill="#1F2430" font-weight="bold" text-anchor="middle" font-style="normal">ℒ = − Σ<tspan font-size='15' baseline-shift='sub'>u</tspan> log <tspan font-style='italic'>p</tspan>(<tspan font-style='italic'>y</tspan><tspan font-size='15' baseline-shift='sub'>u</tspan> | <tspan font-style='italic'>y</tspan><tspan font-size='15' baseline-shift='sub'>&lt;u</tspan>, <tspan font-style='italic'>X</tspan>)</text>
+<text x="1800" y="678" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="middle" font-style="normal">label smoothing ε = 0.1</text>
+<text x="1800" y="703" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="21" fill="#5B6170" font-weight="normal" text-anchor="middle" font-style="normal">y: reference German text</text>
+<path d="M1618,660 C1590,660 1590,500 1590,470" stroke="#D23A2E" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#arrR)"/>
+<text x="1620" y="755" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="13" fill="#D23A2E" font-weight="normal" text-anchor="start" font-style="normal">gradients reach trained blocks only</text>
+</svg>

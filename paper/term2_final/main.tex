@@ -1,0 +1,286 @@
+% BITS F459 Computer Vision, First Semester 2026-27
+% Mini Project, Term II: Final Paper -- Team 06
+% Built on the CVPR author kit (github.com/cvpr-org/author-kit), CVPR 2026 release,
+% updated to the kit version of 27 Nov 2026 (github.com/cvpr-org/author-kit, commit 7f4a6a1).
+% Every result number is copied from the project's results/ and runs/ files (see README.txt).
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\paperID{Team 06}
+\def\confName{CVPR}
+\def\confYear{2027}
+
+\title{Incorporating Non-Manual Markers into Sign Language Translation:\\A Multimodal Deep Learning Approach}
+
+\author{%
+\begin{tabular}{c@{\hspace{2.5em}}c@{\hspace{2.5em}}c}
+Mohammed Zeshan Subair & Abhishek Baburajan & Almas S\\
+2024A7PS0518U & 2024A7PS0289U & 2024A7PS0361U
+\end{tabular}\\[4pt]
+Team 06, BITS F459 Computer Vision\\
+BITS Pilani, Dubai Campus
+}
+
+\begin{document}
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+Sign languages carry grammatical meaning not only in the hands but also in the eyebrows, the mouth and the movement of the head. Recent gloss-free sign language translation (SLT) systems add facial information, but they treat the face as one stream or study the mouth alone. We study, on RWTH-PHOENIX-Weather-2014T (German Sign Language to German), whether non-manual cues help a landmark-based translation model and how they should be fused. A frozen MediaPipe model provides hand, body and face landmarks; a closed-form rigid alignment separates head pose from facial deformation, giving upper-face, mouth and head-pose streams beside the manual stream. We compare a hands-only baseline, single-cue models, all cues joined by concatenation, and all cues joined by a proposed cue-gated cross-attention module, using BLEU-4, chrF, ROUGE-L, three seeds and paired bootstrap tests. With concatenation, the non-manual cues improve test BLEU-4 from 13.11 to 14.56 (95\,\% interval of the gain $+0.75$ to $+2.16$), chrF from 35.80 to 37.38 and ROUGE-L from 31.45 to 33.59 (means over three seeds). The proposed gated model does not improve on the baseline (13.04 BLEU-4): its gates close to almost zero within the first five epochs, so it learns to ignore the face. The face landmarks therefore carry useful signal, but the gating design prevents the model from using it.
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+\label{sec:intro}
+
+Sign language translation (SLT) maps a video of continuous signing to a sentence in a spoken language. It differs from sign language recognition, which outputs glosses (one written label per sign, in sign order). A gloss sequence is not a translation: the target sentence has its own word order and vocabulary. Translation systems either predict glosses first, use them as an auxiliary loss, or, in the \emph{gloss-free} setting, learn directly from video--sentence pairs \cite{camgoz2018nslt,camgoz2020slt,yin2023gaslt,zhou2023gfslt}.
+
+Beside the hands, signers use non-manual markers: eyebrow raising and lowering, eye gaze, mouth patterns, and nods and headshakes. These markers carry lexical, grammatical and prosodic information; for example, they can mark questions, negation and topics \cite{pfau2010nonmanuals}. A model that sees only the hands may therefore lose meaning that is never expressed manually.
+
+Most SLT systems encode the full frame or the signer crop with one visual encoder, so the face is present in the input but not modelled explicitly \cite{zhou2023gfslt,hwang2025spamo}. Work that models the face shows that facial input can help \cite{camgoz2020multichannel,chen2022twostream,li2025unisign,wu2025signmouth,tu2026feaslt}, but not which part of the face carries the useful signal: the face is either one stream \cite{tu2026feaslt}, the mouth alone \cite{wu2025signmouth}, or ablated only for recognition \cite{chen2022twostream,li2025unisign}, and head motion is never separated from facial deformation. \textbf{No prior work has measured, within one gloss-free translation model trained under a fixed protocol with repeated seeds, how much the upper face, the mouth and head pose each add to translation quality, or how the way these cues are fused changes that gain.}
+
+We therefore ran a controlled study on PHOENIX14T \cite{camgoz2018nslt}. Our contributions are:
+\begin{enumerate}
+  \item A cue-separated landmark representation in which a closed-form rigid alignment removes head motion from the face, giving three non-manual streams (upper face $U$, mouth $O$, head pose $H$) beside the manual stream $M$, with measured landmark detection rates.
+  \item A controlled comparison of six configurations under one architecture, schedule and decoder, with three seeds for the baseline and both all-cue models, reported as BLEU-4, chrF and ROUGE-L means, standard deviations, 95\,\% bootstrap intervals and paired tests.
+  \item Evidence that all three non-manual cues together significantly improve translation when fused by concatenation ($+1.46$ BLEU-4, $+1.58$ chrF, $+2.15$ ROUGE-L on test, all 95\,\% intervals above zero).
+  \item A negative result for the proposed cue-gated fusion: its gates close early in training, so it does not use the cues. Gate statistics and subset analyses show where and why.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Sign language translation}
+Camgoz \etal \cite{camgoz2018nslt} framed SLT as neural machine translation and released PHOENIX14T. Sign Language Transformers \cite{camgoz2020slt} trained recognition and translation jointly with a gloss CTC loss. STMC \cite{zhou2020stmc} decomposed each frame into hand, face and body cues under gloss supervision for recognition. TwoStream-SLT \cite{chen2022twostream} combines RGB and keypoint streams and reaches 28.95 BLEU-4 on PHOENIX14T, using gloss supervision. Gloss-free methods replace glosses with gloss attention (GASLT \cite{yin2023gaslt}), CLIP-style visual--language pretraining (GFSLT-VLP \cite{zhou2023gfslt}) or text-derived concepts (GloFE \cite{lin2023glofe}); Sign2GPT \cite{wong2024sign2gpt}, SignLLM \cite{gong2024signllm} and SpaMo \cite{hwang2025spamo} attach a large language model to visual features. YouTube-ASL \cite{uthus2023youtubeasl} trains a T5 model on 85 MediaPipe landmarks per frame, 37 on the face, without ablating them; SSVP-SLT \cite{rust2024ssvp} pretrains on face-blurred video and notes that blurring removes grammatically relevant information; Uni-Sign \cite{li2025unisign} reports a face ablation for recognition only.
+
+\subsection{Non-manual information in SLT}
+The multi-channel transformer \cite{camgoz2020multichannel} feeds hand-shape, mouthing and body-pose features to separate channels (single-channel test BLEU-4 16.0, 13.5 and 10.0) but has no upper-face or head-pose channel. TwoStream \cite{chen2022twostream} adds face keypoint groups but measures recognition error. SignMouth \cite{wu2025signmouth}, a preprint, adds a lip-reading stream (24.71 against 20.72 BLEU-4 without it). FEA-SLT \cite{tu2026feaslt} fuses whole-face crops from a frozen expression encoder (26.38 against 24.76 BLEU-4), with one seed and no split of facial sub-regions. \Cref{tab:related} compares these studies with ours on the axes that define the gap: every close study either treats the face as one stream, studies the mouth alone, or ablates face input only for recognition, and none reports repeated seeds with a significance test for each facial cue.
+
+\subsection{The gap}
+The literature shows that facial input can improve gloss-free translation \cite{tu2026feaslt,wu2025signmouth} and that face keypoints help recognition \cite{chen2022twostream,li2025unisign}. It does not show which non-manual cue produces the translation gain, because head motion is never separated from facial deformation and the upper face and head pose are never isolated, and it does not show whether a learned gate uses these cues better than plain concatenation. These unknowns define the study.
+
+\begin{table*}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}@{}}
+    \toprule
+    Study & Task, data & Model & Non-manual input & Measured & Not measured \\
+    \midrule
+    MCT \cite{camgoz2020multichannel} & SLT; P14T & transformer from scratch on features from earlier recognisers & hand shape, mouthing, body pose as channels & BLEU-4 per channel, mean over runs & upper face, head pose; significance \\
+    TwoStream \cite{chen2022twostream} & SLR, SLT; P14T, CSL & RGB + keypoint streams, gloss supervision & face and mouth keypoint groups & recognition error per keypoint group; BLEU & face ablation for translation; gloss-free setting \\
+    YT-ASL \cite{uthus2023youtubeasl} & SLT; YT-ASL, H2S & T5 on 85 MediaPipe landmarks & 37 face points & BLEU & any face ablation \\
+    SignMouth \cite{wu2025signmouth} & SLT; P14T, H2S & frozen image and lip-reading encoders & mouth crops & BLEU-4 with and without mouth & other facial cues; peer review (preprint) \\
+    FEA-SLT \cite{tu2026feaslt} & SLT; P14T, CSL & frozen expression encoder, bidirectional modulation & whole-face crops & BLEU-4 face on/off; question and affect subsets & face sub-regions, mouthing, head; repeated seeds \\
+    \midrule
+    This study & SLT; P14T & landmark streams, transformer from scratch & $U$, $O$, $H$ landmarks, separately & BLEU-4, chrF, ROUGE-L; 3 seeds; 95\,\% CI; gates; subsets & BLEURT; repeated seeds for single cues \\
+    \bottomrule
+  \end{tabular}
+  \caption{The five closest studies on the axes that define the gap. SLT: translation; SLR: recognition; P14T: PHOENIX14T; CSL: CSL-Daily; H2S: How2Sign; YT-ASL: YouTube-ASL. ``Not measured'' lists what each study does not report for non-manual cues.}
+  \label{tab:related}
+\end{table*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Method}
+\label{sec:method}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_arch.pdf}
+  \caption{Model overview, shown with the proposed gated fusion. (a) A frozen MediaPipe Holistic model returns 3-D landmarks; they are normalised to the shoulders. (b) Landmarks are split by index into a manual stream $M$ and a face mesh, which a closed-form Procrustes fit separates into head pose $H$ and head-frame upper-face $U$ and mouth $O$ points. (c) Each stream has its own encoder trained from scratch. (d) In the gated fusion the manual sequence queries each non-manual stream with cross-attention and weights each result with a learned per-frame gate; the concatenation baseline replaces this block with a linear layer over the joined streams. (e) A temporal encoder and a text decoder produce the German sentence. The signer drawing and the output sentence are illustrative.}
+  \label{fig:arch}
+\end{figure*}
+
+\Cref{fig:arch} shows the model. Only the landmark estimator is pretrained, and it is frozen; every other block is trained from scratch on PHOENIX14T, so differences between configurations come from the input cues and the fusion alone.
+
+\paragraph{(a) Landmark extraction (frozen).} Each video ($210{\times}260$ pixels, 25 fps) is processed by the MediaPipe Holistic Landmarker \cite{lugaresi2019mediapipe} on every second frame (12.5 fps), which returns 33 body, $2{\times}21$ hand and 478 face-mesh landmarks with $(x, y, z)$ coordinates. It is free (Apache 2.0) and runs on a CPU. Coordinates are translated to the shoulder midpoint and divided by the shoulder width. Missing hands or faces are set to zero and flagged with a binary mask. Sequences longer than 400 sampled frames are uniformly subsampled to 400; we call the resulting length $T$.
+
+\paragraph{(b) Cue partition (no parameters).} The manual stream $M$ holds the 42 hand points and six arm points (shoulders, elbows, wrists) with their frame-to-frame velocities. For the face, a rigid Procrustes fit aligns each frame's mesh to the mean face of the training split, giving rotation $R_t$ and translation $\mathbf{t}_t$ in closed form. Head pose $H$ is the yaw, pitch and roll of $R_t$ with $\mathbf{t}_t$. Facial points are mapped into the head frame, $\mathbf{p}' = R_t^{-1}(\mathbf{p} - \mathbf{t}_t)$, so a headshake does not appear as mouth or eyebrow movement. The upper-face stream $U$ holds 60 eyebrow, eyelid and iris points and the mouth stream $O$ the 40 lip-contour points.
+
+\paragraph{(c) Stream encoders.} Each stream $s \in \{M, U, O, H\}$ is projected linearly to $d = 256$, passed through two 1-D temporal convolutions (kernel 5, total stride 2) and then through transformer layers: four for $M$, one for each non-manual stream. The outputs are $m_{1:T'}$, $u_{1:T'}$, $o_{1:T'}$ and $h_{1:T'}$ with $T' = T/2$.
+
+\paragraph{(d) Fusion.} \emph{Concatenation} (baseline) joins the encoded streams at each step and projects them back to $d$ with a linear layer. \emph{Cue-gated fusion} (proposed): for each non-manual cue $c$, a cross-attention layer uses the manual sequence as queries and the cue sequence as keys and values, $a_{c,t} = \mathrm{Attn}(m_t, c_{1:T'})$, so the cue may be offset in time from the hands. A scalar gate $g_{c,t} = \sigma(\mathbf{w}_c^{\top}[m_t; a_{c,t}] + b_c)$ decides, frame by frame, how much of the cue to add:
+\begin{equation}
+  f_t = m_t + \textstyle\sum_{c} g_{c,t}\, a_{c,t}.
+  \label{eq:fusion}
+\end{equation}
+With all gates at 0 the model reduces exactly to the manual-only model. In both fusions each non-manual stream is zeroed with probability 0.2 during training (cue dropout).
+
+\paragraph{(e) Temporal encoder, decoder and objective.} Two transformer layers model the fused sequence. A three-layer transformer decoder with a word-level German vocabulary built from the training split generates the translation with beam search (width 4). The model is trained end to end by minimising the label-smoothed cross-entropy
+\begin{equation}
+  \mathcal{L}(\theta) = -\sum_{u=1}^{N} \sum_{w \in \mathcal{V}} q_u(w) \log p_\theta(w \mid y_{<u}, X),
+  \label{eq:loss}
+\end{equation}
+where $q_u$ puts $1-\epsilon$ on the reference word $y_u$ and spreads $\epsilon = 0.1$ uniformly over the vocabulary $\mathcal{V}$. No glosses are used. For display in our demonstration only, German outputs are translated into English with the frozen opus-mt-de-en model \cite{tiedemann2020opusmt}; all metrics are computed on German.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Experiments}
+\label{sec:setup}
+
+\paragraph{Dataset.} RWTH-PHOENIX-Weather-2014T \cite{camgoz2018nslt}: German Sign Language weather forecasts with German translations, nine signers, 7\,096 / 519 / 642 sentences in the official train / dev / test splits, $210{\times}260$ pixels at 25 fps. The data are publicly available from the official RWTH page (\url{https://www-i6.informatik.rwth-aachen.de/~koller/RWTH-PHOENIX-2014-T/}) as a single 39\,GB archive under CC BY-NC-SA 3.0, which permits non-commercial research; no application or approval is needed. We downloaded the full archive, extracted landmarks for all 8\,257 videos, and trained and evaluated every model on it. The mean face and normalisation statistics come from the training split only.
+
+\paragraph{Configurations.} C0: $M$ only (baseline). C1, C2, C3: $M$ plus one cue ($U$, $O$ or $H$) with gated fusion. C4: $M{+}U{+}O{+}H$ with concatenation. C5: $M{+}U{+}O{+}H$ with gated fusion (proposed). C0, C4 and C5 were trained with seeds 1, 2 and 3; C1--C3 with seed 1 only, because of compute. Further configurations (cue pairs, a whole-face stream without head-pose removal, and cues without hands) were not run.
+
+\paragraph{Changes from the Term-I plan.} All work ran on one 8\,GB CPU-only laptop, so the frozen CLIP ViT-L/14 hand encoder and the frozen Flan-T5-base decoder with LoRA planned in Term I could not be trained or cached in the time available. We kept the research question, dataset, channel split, gated cross-attention with cue dropout, three-seed protocol, paired bootstrap and negation subset, and replaced the heavy components with landmark streams and a small transformer trained from scratch. \Cref{tab:changes} lists every change.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}@{}}
+\toprule
+Item & Term-I plan & Done (reason) \\
+\midrule
+Manual input & frozen CLIP on hand crops & hand and arm landmarks (CPU only) \\
+Decoder & frozen Flan-T5-base + LoRA & 3-layer transformer from scratch (CPU only) \\
+Face channels & MediaPipe blendshapes; head--body & head-frame landmarks via Procrustes; head pose (arms are in $M$) \\
+Settings & 10 settings $\times$ 3 seeds & 6 settings; 3 seeds for C0, C4, C5 (compute) \\
+Controls & shuffled channels; leave-one-out & not run (compute) \\
+Metrics & BLEU-4, ROUGE-L, BLEURT, 95\,\% CI & BLEU-4, ROUGE-L, chrF, 95\,\% CI, $p$; BLEURT not run (large model) \\
+Names & C4 gated, C5 concat & C4 concat, C5 gated (as in our code) \\
+Data & licence to confirm; CSL-Daily optional & licence confirmed; PHOENIX14T only \\
+\bottomrule
+\end{tabular}
+\caption{Term-I plan against what was run.}
+\label{tab:changes}
+\end{table}
+
+\paragraph{Training.} AdamW (weight decay 0.01), 1\,000 warm-up steps then inverse-square-root decay, batch 32, dropout 0.1, gradient clipping 1.0, at most 30 epochs with early stopping after 10 epochs without dev gain. The learning rate was tuned on dev for C0 seed 1 only ($10^{-4}$: 11.12, $5{\times}10^{-4}$: 11.95, $10^{-3}$: 12.63 greedy dev BLEU-4) and $10^{-3}$ was fixed for all runs. The checkpoint with the best greedy dev BLEU-4 is kept; test is decoded once per run with beam 4. Models have 9.4\,M (C0) to 14.7\,M (C5) parameters. All runs were trained on one 8\,GB laptop on the CPU, at a median of 4.5--18.5 minutes per epoch.
+
+\paragraph{Metrics.} BLEU-4 \cite{papineni2002bleu} and chrF ($\beta=2$) \cite{popovic2015chrf}, both from sacreBLEU \cite{post2018sacrebleu} 2.6.0 on the lower-case PHOENIX14T text (signatures \texttt{\small nrefs:1|\allowbreak{}case:mixed|\allowbreak{}eff:no|\allowbreak{}tok:13a|\allowbreak{}smooth:exp} and \texttt{\small nrefs:1|\allowbreak{}case:mixed|\allowbreak{}eff:yes|\allowbreak{}nc:6|\allowbreak{}nw:0|\allowbreak{}space:no}). ROUGE-L is the F-score of the longest common subsequence, $F=2PR/(P+R)$ with $P=\mathrm{LCS}/|\mathrm{hyp}|$ and $R=\mathrm{LCS}/|\mathrm{ref}|$, averaged over sentences ($\times100$). Configurations are compared with C0 by paired bootstrap resampling \cite{koehn2004bootstrap} (1\,000 resamples of the test sentences): we report the 95\,\% interval of the difference and a $p$-value (significance at $p<0.05$); with three seeds, each resample uses the mean score over seeds. Two test subsets were defined from the references before training: sentences with a negation word (\eg \emph{nicht}, \emph{kein}; 9 sentences) and sentences with a numeral (97 sentences).
+
+\paragraph{Research question.} As stated in Term I: how much does each non-manual channel change translation quality on PHOENIX14T when the manual pathway and decoder are fixed, and does the change concentrate on negation sentences?
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Results}
+\label{sec:results}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llllccccc}
+\toprule
+ & Cues & Fusion & Seeds & Dev BLEU-4 & Dev chrF & Test BLEU-4 & Test chrF & Test ROUGE-L \\
+\midrule
+C0 & $M$            & --     & 3 & 12.79 $\pm$ 0.80 & 35.35 $\pm$ 0.66 & 13.11 $\pm$ 0.34 & 35.80 $\pm$ 0.36 & 31.45 $\pm$ 0.38 \\
+C1 & $M{+}U$        & gated  & 1 & 13.25 & 35.82 & 12.43 & 35.39 & 30.17 \\
+C2 & $M{+}O$        & gated  & 1 & 12.61 & 35.47 & 13.03 & 35.99 & 31.45 \\
+C3 & $M{+}H$        & gated  & 1 & 12.74 & 35.36 & 13.12 & 35.82 & 30.98 \\
+C4 & $M{+}U{+}O{+}H$ & concat & 3 & \textbf{14.03 $\pm$ 0.61} & \textbf{36.95 $\pm$ 0.51} & \textbf{14.56 $\pm$ 0.50} & \textbf{37.38 $\pm$ 0.39} & \textbf{33.59 $\pm$ 0.73} \\
+C5 & $M{+}U{+}O{+}H$ & gated (proposed) & 3 & 13.11 $\pm$ 0.60 & 35.21 $\pm$ 0.65 & 13.04 $\pm$ 0.32 & 35.31 $\pm$ 0.50 & 31.08 $\pm$ 0.69 \\
+\bottomrule
+\end{tabular}
+\caption{Translation results on RWTH-PHOENIX-Weather-2014T (beam 4, sacreBLEU). $M$: hands and arms; $U$: upper face; $O$: mouth; $H$: head pose. Mean $\pm$ sample standard deviation over seeds; one-seed rows have no deviation. Checkpoints were selected on dev; test was decoded once per run.}
+\label{tab:main}
+\end{table*}
+
+\paragraph{Main result.} \Cref{tab:main} gives all scores. Averaged over three seeds, C4 beats the hands-only baseline C0 on test by $+1.46$ BLEU-4 (95\,\% interval $+0.75$ to $+2.16$), $+1.58$ chrF ($+1.02$ to $+2.19$) and $+2.15$ ROUGE-L ($+1.30$ to $+3.05$); for BLEU-4 and chrF $p<0.001$ (no resample out of 1\,000 reversed the sign). Each C4 seed also beats the C0 run with the same seed ($+0.89$, $p=0.120$; $+1.59$, $p=0.004$; $+1.88$, $p<0.001$ BLEU-4), and all three C4 seeds score above all three C0 seeds on both dev and test. The proposed C5, which receives exactly the same four streams, is not significantly different from C0: $-0.07$ BLEU-4 ($-0.70$ to $+0.55$, $p=0.840$), $-0.49$ chrF ($-1.08$ to $+0.12$, $p=0.112$) and $-0.37$ ROUGE-L ($-1.20$ to $+0.53$). The single-cue models C1--C3 are not significantly different from C0 seed 1 ($-0.91$, $-0.31$ and $-0.23$ BLEU-4; all $p\ge0.076$). The C0 test spread over seeds (12.72--13.35 BLEU-4) shows that single-seed differences below about 1 BLEU-4 are unreliable.
+
+\paragraph{Gate values.} \Cref{tab:gates} and \cref{fig:gates} show that the gates of every gated run are almost closed on test. No gate exceeds 0.1 on more than 0.87\,\% of timesteps, and only the C5 seed-1 mouth gate has a mean above 0.01. The training logs show when this happens (\cref{fig:training}b): in all three C5 runs the epoch-mean gates start between 0.07 and 0.25, fall below 0.02 by epoch 5, and never exceed 0.05 afterwards. \Cref{fig:training}a shows that C4 pulls ahead of C0 and C5 on dev from about epoch 10, while C5 follows the hands-only curve. The gates are also not higher on negation or numeral sentences (\cref{fig:gates}b; C5 seed-1 mouth gate 0.0162 on negation, 0.0170 on numerals, 0.0172 overall).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+Run & Cue & Mean & Median & 95th pct. & \% $>0.1$ \\
+\midrule
+C1 s1 & $U$ & 8.1e-4 & 2.3e-4 & 3.3e-3 & 0.00 \\
+C2 s1 & $O$ & 5.6e-7 & 7.8e-8 & 2.0e-6 & 0.00 \\
+C3 s1 & $H$ & 4.1e-3 & 1.2e-4 & 1.2e-2 & 0.81 \\
+\midrule
+C5 s1 & $U$ & 4.2e-7 & 2.3e-7 & 1.3e-6 & 0.00 \\
+      & $O$ & 1.7e-2 & 1.2e-2 & 4.9e-2 & 0.87 \\
+      & $H$ & 3.6e-7 & 2.0e-7 & 8.1e-7 & 0.00 \\
+C5 s2 & $U$ & 6.2e-7 & 1.9e-7 & 1.8e-6 & 0.00 \\
+      & $O$ & 9.9e-5 & 1.0e-5 & 4.5e-4 & 0.00 \\
+      & $H$ & 4.6e-9 & 1.8e-10 & 1.4e-8 & 0.00 \\
+C5 s3 & $U$ & 1.5e-5 & 9.4e-6 & 4.2e-5 & 0.00 \\
+      & $O$ & 3.2e-6 & 2.3e-6 & 8.9e-6 & 0.00 \\
+      & $H$ & 2.1e-6 & 6.1e-7 & 3.8e-6 & 0.00 \\
+\bottomrule
+\end{tabular}
+\caption{Per-timestep gate values on test (16\,396 encoder timesteps) for all gated runs.}
+\label{tab:gates}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_gates.png}
+  \caption{Gate values on test (log scale; dashed line at 0.1). (a) Distribution per encoder timestep for every gated run. (b) Mean gate of each C5 seed on all test sentences and on the negation and numeral subsets.}
+  \label{fig:gates}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_training.pdf}
+  \caption{Training curves read from the run logs. (a) Greedy dev BLEU-4 per epoch for C0, C4 and C5, one line per seed. (b) Epoch-mean dev gate value of each cue in the three C5 runs: all gates fall to almost zero within five epochs.}
+  \label{fig:training}
+\end{figure*}
+
+\paragraph{Subsets.} On the 97 numeral sentences, C4 reaches $26.28\pm0.35$ BLEU-4 against $23.05\pm1.10$ for C0 and $23.54\pm1.48$ for C5 (chrF $47.68\pm0.35$, $44.41\pm1.43$, $44.04\pm1.12$), so the C4 gain is larger there than on the full test set (each C4 seed is 2.6--4.1 BLEU-4 above the matching C0 seed; not tested for significance). The negation subset has only 9 sentences and BLEU-4 below 6 for every model (C0 $2.93\pm1.71$, C4 $4.02\pm2.07$, C5 $3.80\pm1.40$), so it supports no conclusion.
+
+\paragraph{Landmark quality.} MediaPipe detects the face mesh, the source of $U$, $O$ and $H$, in 95.6--96.4\,\% of frames in every split, and the pose in 100\,\%. Hands are found less often: 73.2--75.9\,\% (left) and 80.4--81.0\,\% (right). Landmark accuracy (as opposed to detection) was not checked by hand on sample frames.
+
+\paragraph{Example.} \Cref{tab:example} shows one test sentence. C0 outputs a fluent but unrelated sentence; C4 and C5 produce the correct opening phrase and differ from the reference only in the date.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.83\linewidth}@{}}
+\toprule
+Ref. & und nun die wettervorhersage für morgen samstag den fünften dezember \\
+     & \emph{and now the weather forecast for tomorrow Saturday the fifth December} \\
+C0 & morgen erwartet uns noch eine mischung aus sonne und wolken \\
+   & \emph{tomorrow another mix of sun and clouds awaits us} \\
+C4 & und nun die wettervorhersage für morgen samstag den sechsten dezember \\
+C5 & und nun die wettervorhersage für morgen samstag den siebenten dezember \\
+   & \emph{and now the weather forecast for tomorrow Saturday the seventh December} \\
+\bottomrule
+\end{tabular}
+\caption{One test sentence, seed-1 outputs. Italic lines are automatic English translations by opus-mt-de-en \cite{tiedemann2020opusmt}, for readers only.}
+\label{tab:example}
+\end{table}
+
+\paragraph{Answer to the research question.} (i) Together, the three non-manual channels improve translation when fused by concatenation: the 95\,\% intervals of the C4 gain exclude zero for BLEU-4, chrF and ROUGE-L. (ii) With gated fusion, neither all channels (C5, three seeds) nor any single channel (C1--C3, one seed) gives a measurable gain, so the contribution of each channel on its own could not be separated. (iii) Whether the gain concentrates on negation cannot be decided, because the negation subset has only 9 sentences; the gain is larger on numeral sentences.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Why the gates close.} C4 and C5 receive the same four streams, and C4 gains significantly, so the face landmarks do carry information that helps translation, and the 96\,\% face detection rate rules out missing faces as the cause. The difference lies in the fusion. The training logs suggest that, early in training, the randomly initialised cue encoders add noise to the manual stream, so the loss pushes the gates down; once a sigmoid gate is near 0, the cue branch receives almost no gradient and cannot recover. Concatenation has no such switch, so its cue encoders keep learning. Our Term-I plan chose a gate because adding channels by concatenation hurt the multi-channel transformer \cite{camgoz2020multichannel}; with landmark channels we observed the opposite. This explanation fits the logs but was not tested directly, for example with a gate bias initialised open or a lower bound on the gate.
+
+\section{Limitations}
+\label{sec:limitations}
+(i) All models use landmarks from low-resolution frames and no appearance features, so absolute scores are below video-based systems such as \cite{tu2026feaslt}; our comparison between configurations is internally fair, but published scores are not comparable. (ii) C1--C3 have one seed, and they use gated fusion, so whether single cues help with concatenation is untested. (iii) Hand detection (73--81\,\%) is lower than face detection. Hands are the input of every configuration, including the baseline, so they could not be dropped; this limits all scores equally. Landmark accuracy was not checked by hand. (iv) C4 seeds 2 and 3 were added after the core set; the decision was based on dev results, but the test score of C4 seed 1 had already been computed. (v) Padded frames leak into the encoder convolutions, so an output depends on the other videos in its batch. Decoding dev one video at a time changes 48--62\,\% of individual outputs but corpus BLEU-4 by at most 0.26 (C0, C4, C5 seed 1), and C4 stays above C0. All reported scores use the same fixed batches and are reproducible; a fix needs retraining. (vi) Because of RAM limits, C5 seeds 2 and 3 split each batch of 32 into two halves with summed gradients (seed 2 from epoch 18, after its best epoch 10; seed 3 throughout), which gives the same update. C1 seed 1 and C5 seed 2 were resumed after interruptions, so their data order differs from an uninterrupted run. (vii) BLEURT, planned in Term I, was not computed. (viii) PHOENIX14T is one language, one domain and nine signers; the English translations used in our demonstration are not evaluated, since the dataset has no English references.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusion}
+\label{sec:conclusion}
+
+We separated the face into upper-face, mouth and head-pose landmark streams and measured their effect on gloss-free sign language translation under one protocol. Together, the non-manual cues improve PHOENIX14T test BLEU-4 from 13.11 to 14.56, chrF from 35.80 to 37.38 and ROUGE-L from 31.45 to 33.59 when fused by concatenation, a gain that holds over three seeds (95\,\% intervals above zero). Our proposed per-frame gated fusion does not reproduce this gain, because its gates close within the first epochs. Future work: keep the gates open early, run more seeds for single cues, and fix the padding leak.
+
+\clearpage
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{refs}
+}
+
+\end{document}
