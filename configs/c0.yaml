@@ -1,0 +1,5 @@
+base: base.yaml
+name: c0_manual
+streams: [M]
+fusion: none
+# C0  baseline: manual stream only

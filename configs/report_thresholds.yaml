@@ -1,0 +1,54 @@
+# Thresholds used by nmslt/report.py to mark checks PASS / WARNING / FAIL.
+# They are project choices, not universal rules: each one says where it comes from. Change them here;
+# the next `python -m nmslt.report` applies the new values to every run.
+
+performance:
+  # BLEU-4 on the 0-100 scale. Lower reference = the first published gloss-free result on
+  # PHOENIX-2014-T (Camgoz et al., CVPR 2018, Sign2Text): dev 9.94, test 9.58.
+  # Check these numbers against the paper before citing them.
+  dev_bleu4_min: 9.94
+  test_bleu4_min: 9.58
+  # Upper bound: far above published gloss-free results. A landmark-only model scoring this high
+  # more likely means leakage or a scoring bug than a real result.
+  bleu4_suspicious_above: 35.0
+  # A result at most this many BLEU points below the minimum is a WARNING, further below is a FAIL.
+  bleu4_warning_margin: 1.0
+  # chrF has no published reference for this setting; leave null to report it without a range
+  # check, or set your own values.
+  dev_chrf_min: null
+  test_chrf_min: null
+  chrf_suspicious_above: 70.0
+  # A configuration may score at most this many BLEU points below the C0 baseline with the same
+  # seed before it is flagged (WARNING, not FAIL: a lower score is a valid research result).
+  max_drop_vs_baseline: 1.0
+
+overfitting:
+  # Dev BLEU-4 falling this far below its best value by the last epoch, while the training loss
+  # keeps falling, is reported as possible overfitting.
+  dev_drop_after_best: 1.0
+  # Standard deviation of the epoch-to-epoch change in dev BLEU-4 over the last 5 epochs.
+  unstable_dev_std: 1.5
+  # Spread of dev BLEU-4 between seeds of the same configuration.
+  max_seed_std: 1.0
+
+training:
+  # An epoch taking more than this many times the median epoch time is treated as a pause
+  # (laptop sleep, other heavy programs).
+  slow_epoch_factor: 5.0
+  # A run without DONE whose files have not changed for this many minutes is "Interrupted".
+  stale_minutes: 60
+
+data_quality:
+  # Same rule as the data-quality gate (nmslt/gate.py, --min_rate).
+  min_detection_rate: 0.90
+  expected_videos: {train: 7096, dev: 519, test: 642}
+  # Videos shorter than this (frames after stride 2) are flagged.
+  min_frames: 8
+  # Landmark values are in shoulder widths (signer-normalised); beyond this they are outliers.
+  outlier_abs_value: 20.0
+  outlier_max_share: 0.0001
+  # Share of reference words (dev/test) that never occur in the training sentences.
+  max_oov_share: 0.05
+  # Share of test sentences that also occur word for word in train. Weather forecasts repeat
+  # phrases, so some overlap is expected; above this it is flagged.
+  max_repeated_sentence_share: 0.10

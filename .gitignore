@@ -1,0 +1,51 @@
+data/
+data_synth/
+# runs/: track the small files that reproduce Table 3 (configs, logs, outputs, scores); never the checkpoints
+runs/*/*
+!runs/*/config.yaml
+!runs/*/log.csv
+!runs/*/meta.json
+!runs/*/DONE
+!runs/*/dev_hyp.txt
+!runs/*/eval_dev/
+!runs/*/eval_test/
+runs_synth/
+results_synth/
+models/*.task
+*.tar.gz
+__pycache__/
+.venv/
+*.pyc
+.ipynb_checkpoints/
+datasets/
+.hf-cache/
+data_synthexp/
+runs_synthexp/
+results_synthexp/
+.pip-tmp/
+.pytest_cache/
+results/.report_cache.json
+results/*.tmp
+
+# large or regenerable binaries (checkpoints, landmark arrays, rendered videos)
+*.pt
+*.pth
+*.npz
+*.npy
+*.mp4
+*.avi
+*.whl
+results/gate_timesteps/
+
+# logs, local notes and personal files
+*.log
+my_picks.txt
+status_report*.md
+/term2/
+
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

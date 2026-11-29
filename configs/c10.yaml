@@ -1,0 +1,5 @@
+base: base.yaml
+name: c10_nonmanual_only
+streams: [U, O, H]
+fusion: concat
+# C10 optional: non-manual cues alone, no hands

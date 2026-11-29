@@ -1,0 +1,5 @@
+base: base.yaml
+name: c8_no_upperface
+streams: [M, O, H]
+fusion: gated
+# C8  optional: pair without upper face

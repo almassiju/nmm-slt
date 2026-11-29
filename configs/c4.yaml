@@ -1,0 +1,5 @@
+base: base.yaml
+name: c4_all_concat
+streams: [M, U, O, H]
+fusion: concat
+# C4  all cues, simple concatenation (baseline fusion)

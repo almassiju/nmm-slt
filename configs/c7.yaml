@@ -1,0 +1,5 @@
+base: base.yaml
+name: c7_no_mouth
+streams: [M, U, H]
+fusion: gated
+# C7  optional: pair without mouth

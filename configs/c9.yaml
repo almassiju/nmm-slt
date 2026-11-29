@@ -1,0 +1,5 @@
+base: base.yaml
+name: c9_face_no_procrustes
+streams: [M, F]
+fusion: gated
+# C9  optional: same face points without head-pose removal

@@ -1,0 +1,9 @@
+base: base.yaml
+name: c5_all_gated
+streams: [M, U, O, H]
+fusion: gated
+# C5  all cues, proposed cue-gated fusion
+
+# Memory: on the 8 GB laptop C5 ran out of RAM from C5 seed 2 epoch 18 on. Each batch of 32 is
+# processed as 2 parts of 16 with gradients added (same update as batch 32; see nmslt/train.py).
+accum_steps: 2

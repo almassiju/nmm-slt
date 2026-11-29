@@ -1,0 +1,2 @@
+# Keep result CSVs byte-identical on every OS (scripts write CRLF; reproduce_table3.py is checked with git status)
+*.csv -text

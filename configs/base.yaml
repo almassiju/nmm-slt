@@ -1,0 +1,24 @@
+﻿# Shared settings for every configuration (proposed experimental settings).
+# Tune ONLY on dev with c0 (e.g. --lr), then freeze this file for all runs.
+d_model: 256
+heads: 4
+ff_dim: 1024
+dropout: 0.1
+encoder_layers: {M: 4, other: 1}
+temporal_layers: 2
+decoder_layers: 3
+cue_dropout: 0.2          # each non-manual stream switched off with p=0.2 per sample (training only)
+lr: 0.001         # tuned on dev with C0 seed 1: 1e-4 -> 11.12, 5e-4 -> 11.95, 1e-3 -> 12.63
+warmup_steps: 1000
+weight_decay: 0.01
+label_smoothing: 0.1
+grad_clip: 1.0
+batch_size: 32
+eval_batch_size: 64
+max_epochs: 30            # 1-week plan; raise to 100 if time allows
+patience: 10              # early stop after 10 epochs without dev BLEU-4 gain
+max_frames: 400           # longer videos are uniformly subsampled
+max_out_len: 60
+beam_size: 4
+num_workers: 0            # 0 on Windows (low RAM; DataLoader workers ran out of memory)
+amp: true                 # mixed precision on CUDA GPUs

@@ -1,0 +1,5 @@
+base: base.yaml
+name: c3_headpose
+streams: [M, H]
+fusion: gated
+# C3  what does head pose add?

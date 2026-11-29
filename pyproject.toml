@@ -1,0 +1,9 @@
+[project]
+name = "nmslt"
+version = "1.0.0"
+description = "Non-manual markers in sign language translation (BITS F459, Team 06)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

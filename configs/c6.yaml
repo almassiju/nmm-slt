@@ -1,0 +1,5 @@
+base: base.yaml
+name: c6_no_headpose
+streams: [M, U, O]
+fusion: gated
+# C6  optional: pair without head pose

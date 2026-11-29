@@ -1,0 +1,14 @@
+# Tiny settings for the synthetic smoke test only (scripts/smoke_test.py). Not for real runs.
+base: base.yaml
+name: smoke_c5
+streams: [M, U, O, H]
+fusion: gated
+d_model: 64
+ff_dim: 128
+encoder_layers: {M: 1, other: 1}
+temporal_layers: 1
+decoder_layers: 1
+batch_size: 16
+max_epochs: 3
+warmup_steps: 20
+num_workers: 0

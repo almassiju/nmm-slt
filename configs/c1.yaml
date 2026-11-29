@@ -1,0 +1,5 @@
+base: base.yaml
+name: c1_upperface
+streams: [M, U]
+fusion: gated
+# C1  what does the upper face add?

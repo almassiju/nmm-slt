@@ -1,0 +1,5 @@
+base: base.yaml
+name: c2_mouth
+streams: [M, O]
+fusion: gated
+# C2  what does the mouth add?

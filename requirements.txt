@@ -1,0 +1,14 @@
+# Python 3.10+ (3.12 recommended). Tested on Python 3.12, Windows 11, CPU, with the versions noted below.
+# All packages are free and open source.
+torch>=2.3            # BSD-3-Clause; tested 2.15.0. For an NVIDIA GPU see README step 2 (CUDA wheel)
+mediapipe==1.2.0      # Apache-2.0; Tasks API HolisticLandmarker (legacy mp.solutions removed)
+sacrebleu==2.6.0      # Apache-2.0; BLEU-4 + chrF with signatures
+numpy>=1.26
+scipy>=1.11
+opencv-python-headless>=4.9
+matplotlib>=3.8
+pillow>=10.0          # text rendering in the live demo window
+pyyaml>=6.0
+pytest>=8.0
+transformers>=4.40    # Apache-2.0; only for the English line in the demos (Helsinki-NLP/opus-mt-de-en)
+sentencepiece>=0.2    # Apache-2.0; tokenizer for the English model
