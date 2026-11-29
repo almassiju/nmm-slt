@@ -1,0 +1,17 @@
+{
+  "run": "c4_all_concat_seed1",
+  "split": "dev",
+  "beam": 4,
+  "bleu": 13.326446256993162,
+  "chrf": 36.788022921025764,
+  "bleu_sig": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "chrf_sig": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+  "n": 519,
+  "bleu_precisions": [
+    35.11438420557819,
+    16.953777929387684,
+    10.011227544910179,
+    6.963730569948186
+  ],
+  "bleu_bp": 0.9336715862096518
+}

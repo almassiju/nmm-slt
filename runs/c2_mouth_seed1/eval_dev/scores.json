@@ -1,0 +1,20 @@
+{
+  "run": "c2_mouth_seed1",
+  "split": "dev",
+  "beam": 4,
+  "bleu": 12.606367139158834,
+  "chrf": 35.46623862461196,
+  "bleu_sig": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "chrf_sig": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+  "n": 519,
+  "bleu_precisions": [
+    34.43147289301135,
+    16.044645971398676,
+    9.702780441035475,
+    6.771720613287904
+  ],
+  "bleu_bp": 0.9133131424748415,
+  "gate_mean": {
+    "O": 1.1111755501270044e-06
+  }
+}

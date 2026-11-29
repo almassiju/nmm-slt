@@ -1,0 +1,7 @@
+"comparison (test, 3-seed mean)",metric,delta,ci95_low,ci95_high
+c4_all_concat - c0_manual,BLEU-4,+1.46,+0.75,+2.16
+c4_all_concat - c0_manual,chrF,+1.58,+1.02,+2.19
+c4_all_concat - c0_manual,ROUGE-L,+2.15,+1.30,+3.05
+c5_all_gated - c0_manual,BLEU-4,-0.07,-0.70,+0.55
+c5_all_gated - c0_manual,chrF,-0.49,-1.08,+0.12
+c5_all_gated - c0_manual,ROUGE-L,-0.37,-1.20,+0.53

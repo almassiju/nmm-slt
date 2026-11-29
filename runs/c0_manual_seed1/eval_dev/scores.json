@@ -1,0 +1,17 @@
+{
+  "run": "c0_manual_seed1",
+  "split": "dev",
+  "beam": 4,
+  "bleu": 11.871609734013132,
+  "chrf": 34.61912478277057,
+  "bleu_sig": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "chrf_sig": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+  "n": 519,
+  "bleu_precisions": [
+    32.69534957291996,
+    15.061175254178872,
+    8.989401968205904,
+    6.14900314795383
+  ],
+  "bleu_bp": 0.924250130162191
+}

@@ -1,0 +1,13 @@
+run,config,seed,epochs,best_epoch,dev_greedy_bleu4_selection,dev_bleu4,dev_chrf,test_bleu4,test_chrf,code_version,note
+c0_manual_seed1,c0_manual,1,27,17,12.63,11.87,34.62,13.35,36.09,3b18f31199,
+c0_manual_seed2,c0_manual,2,24,14,12.79,13.19,35.52,12.72,35.40,3b18f31199,
+c0_manual_seed3,c0_manual,3,30,21,12.69,13.31,35.90,13.26,35.91,29b99dba31,
+c1_upperface_seed1,c1_upperface,1,22,12,12.43,13.25,35.82,12.43,35.39,3b18f31199,
+c2_mouth_seed1,c2_mouth,1,30,18,12.49,12.61,35.47,13.03,35.99,3b18f31199,
+c3_headpose_seed1,c3_headpose,1,21,11,12.53,12.74,35.36,13.12,35.82,3b18f31199,
+c4_all_concat_seed1,c4_all_concat,1,26,16,13.47,13.33,36.79,14.24,37.06,3b18f31199,
+c4_all_concat_seed2,c4_all_concat,2,23,13,13.48,14.30,36.55,14.31,37.26,29b99dba31,
+c4_all_concat_seed3,c4_all_concat,3,22,12,13.65,14.45,37.52,15.14,37.81,29b99dba31,
+c5_all_gated_seed1,c5_all_gated,1,28,18,12.59,13.52,35.95,12.78,35.32,3b18f31199,
+c5_all_gated_seed2,c5_all_gated,2,20,10,13.01,13.38,34.96,12.94,34.81,3b18f31199,batch split in 2 parts from epoch 18 (effective batch 32); best epoch 10 unaffected
+c5_all_gated_seed3,c5_all_gated,3,27,17,12.46,12.43,34.73,13.39,35.81,29b99dba31,batch split in 2 parts all epochs (effective batch 32)

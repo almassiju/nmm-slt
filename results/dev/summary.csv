@@ -1,0 +1,7 @@
+config,seeds,bleu4_mean,bleu4_std,chrf_mean,chrf_std
+c0_manual,3,12.79,0.80,35.35,0.66
+c1_upperface,1,13.25,nan,35.82,nan
+c2_mouth,1,12.61,nan,35.47,nan
+c3_headpose,1,12.74,nan,35.36,nan
+c4_all_concat,3,14.03,0.61,36.95,0.51
+c5_all_gated,3,13.11,0.60,35.21,0.65

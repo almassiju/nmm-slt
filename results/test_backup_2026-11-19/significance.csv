@@ -1,0 +1,8 @@
+run,baseline_run,delta_bleu4,p_bleu4,delta_chrf,p_chrf
+c1_upperface_seed1,c0_manual_seed1,-0.91,0.076,-0.70,0.188
+c2_mouth_seed1,c0_manual_seed1,-0.31,0.542,-0.10,0.820
+c3_headpose_seed1,c0_manual_seed1,-0.23,0.638,-0.27,0.610
+c4_all_concat_seed1,c0_manual_seed1,+0.89,0.120,+0.98,0.060
+c5_all_gated_seed1,c0_manual_seed1,-0.57,0.304,-0.77,0.174
+c5_all_gated_seed2,c0_manual_seed2,+0.22,0.662,-0.59,0.246
+c5_all_gated_seed3,c0_manual_seed3,+0.14,0.710,-0.10,0.862

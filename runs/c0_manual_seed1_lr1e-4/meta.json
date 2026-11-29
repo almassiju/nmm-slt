@@ -1,0 +1,8 @@
+{
+  "git_commit": "unknown",
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "parameters": 9373259,
+  "train_videos": 7096,
+  "dev_videos": 519
+}

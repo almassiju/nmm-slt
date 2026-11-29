@@ -1,0 +1,93 @@
+% Paper-ready LaTeX snippets, Team 06 (BITS F459), generated 29 Nov 2026.
+% Every number is copied from a file in results/; the source is given in a comment above each block.
+% Needs \usepackage{booktabs}. Nothing here was tuned on test.
+
+% ---------------------------------------------------------------------------
+% 1. Main results table
+% Source: results/summary.csv (mean +- sample std over seeds)
+% ---------------------------------------------------------------------------
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llllcccc}
+\toprule
+ & Cues & Fusion & Seeds & Dev BLEU-4 & Dev chrF & Test BLEU-4 & Test chrF \\
+\midrule
+C0 & M       & --     & 3 & 12.79 $\pm$ 0.80 & 35.35 $\pm$ 0.66 & 13.11 $\pm$ 0.34 & 35.80 $\pm$ 0.36 \\
+C1 & M+U     & gated  & 1 & 13.25 & 35.82 & 12.43 & 35.39 \\
+C2 & M+O     & gated  & 1 & 12.61 & 35.47 & 13.03 & 35.99 \\
+C3 & M+H     & gated  & 1 & 12.74 & 35.36 & 13.12 & 35.82 \\
+C4 & M+U+O+H & concat & 3 & \textbf{14.03 $\pm$ 0.61} & \textbf{36.95 $\pm$ 0.51} & \textbf{14.56 $\pm$ 0.50} & \textbf{37.38 $\pm$ 0.39} \\
+C5 & M+U+O+H & gated  & 3 & 13.11 $\pm$ 0.60 & 35.21 $\pm$ 0.65 & 13.04 $\pm$ 0.32 & 35.31 $\pm$ 0.50 \\
+\bottomrule
+\end{tabular}
+\caption{Translation results on RWTH-PHOENIX-Weather-2014T (beam 4, sacreBLEU, lowercased).
+M: hands and arms; U: upper face; O: mouth; H: head pose. Mean $\pm$ sample standard deviation over seeds.
+Checkpoints were selected on dev; test was decoded once per run.}
+\label{tab:main}
+\end{table}
+
+% ---------------------------------------------------------------------------
+% 2. Significance sentence
+% Source: results/significance.csv (paired bootstrap, 1000 resamples; rows multi_seed_mean_3 and seed_matched)
+% ---------------------------------------------------------------------------
+Averaged over three seeds, C4 outperforms the hands-only baseline C0 on test by $+1.46$ BLEU-4 and $+1.58$ chrF
+(paired bootstrap, 1000 resamples, $p < 0.001$ for both). Each C4 seed also beats the C0 run with the same seed
+($+0.89$, $p = 0.120$; $+1.59$, $p = 0.004$; $+1.88$, $p < 0.001$ BLEU-4). The proposed gated model C5 is not
+significantly different from C0 ($-0.07$ BLEU-4, $p = 0.840$; $-0.49$ chrF, $p = 0.112$).
+
+% ---------------------------------------------------------------------------
+% 3. Gate statistics table
+% Source: results/gate_stats.csv (split = test, subset = all, level = timestep, n = 16396 timesteps)
+% ---------------------------------------------------------------------------
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llcccc}
+\toprule
+Run & Cue & Mean & Median & 95th pct. & \% $>0.1$ \\
+\midrule
+C1 s1 & U & 8.1e-4 & 2.3e-4 & 3.3e-3 & 0.00 \\
+C2 s1 & O & 5.6e-7 & 7.8e-8 & 2.0e-6 & 0.00 \\
+C3 s1 & H & 4.1e-3 & 1.2e-4 & 1.2e-2 & 0.81 \\
+\midrule
+C5 s1 & U & 4.2e-7 & 2.3e-7 & 1.3e-6 & 0.00 \\
+      & O & 1.7e-2 & 1.2e-2 & 4.9e-2 & 0.87 \\
+      & H & 3.6e-7 & 2.0e-7 & 8.1e-7 & 0.00 \\
+C5 s2 & U & 6.2e-7 & 1.9e-7 & 1.8e-6 & 0.00 \\
+      & O & 9.9e-5 & 1.0e-5 & 4.5e-4 & 0.00 \\
+      & H & 4.6e-9 & 1.8e-10 & 1.4e-8 & 0.00 \\
+C5 s3 & U & 1.5e-5 & 9.4e-6 & 4.2e-5 & 0.00 \\
+      & O & 3.2e-6 & 2.3e-6 & 8.9e-6 & 0.00 \\
+      & H & 2.1e-6 & 6.1e-7 & 3.8e-6 & 0.00 \\
+\bottomrule
+\end{tabular}
+\caption{Per-timestep gate values on test for all gated runs. No gate is open above 0.1 for more than 0.87\,\%
+of timesteps.}
+\label{tab:gates}
+\end{table}
+
+% ---------------------------------------------------------------------------
+% 4. Detection-rate sentence
+% Source: results/detection_table.csv (from results/data_quality_checks.csv DQ-14..17)
+% ---------------------------------------------------------------------------
+MediaPipe detects the face mesh, the source of the U, O and H streams, in 95.6--96.4\,\% of frames across the
+train, dev and test splits, and the pose in 100\,\%. Hand detection is lower: 73.2--75.9\,\% for the left hand and
+80.4--81.0\,\% for the right hand.
+
+% ---------------------------------------------------------------------------
+% 5. Limitations paragraph
+% Sources: results/summary.csv (seed counts), results/padding_check_dev.txt (padding effect),
+%          results/subsets.csv (subset sizes), results/RESULTS_SUMMARY.md section 6
+% ---------------------------------------------------------------------------
+\paragraph{Limitations.}
+All models use MediaPipe landmarks extracted from low-resolution ($210\times260$) frames and no appearance
+features, so absolute scores are below video-based systems; the comparison between configurations is internally
+fair. C0, C4 and C5 were trained with three seeds, but C1--C3 with only one, so their results are indicative only.
+Our explanation for the closed gates (they collapse in the first epochs, after which the cue branch receives
+almost no gradient) is drawn from the training logs and was not tested with, for example, an open gate
+initialisation. Padded frames leak into the encoder's convolutions, so a sentence's output depends on the other
+videos in its batch: decoding dev one video at a time changes 48--62\,\% of individual outputs but corpus BLEU-4
+by at most 0.26, and the C4 > C0 gap holds. All reported scores use the same fixed batches. The negation subset
+(9 test sentences) is too small for conclusions. All runs were trained on a single CPU-only laptop, which limited
+the number of seeds and the hyperparameter search.

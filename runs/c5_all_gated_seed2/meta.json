@@ -1,0 +1,17 @@
+{
+  "run_id": "c5_all_gated_seed2@20261113-0504",
+  "code_version": "3b18f31199",
+  "git_commit": "unknown",
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "parameters": 14661710,
+  "train_videos": 7096,
+  "dev_videos": 519,
+  "accum_steps_changes": [
+    {
+      "from_epoch": 18,
+      "accum_steps": 2,
+      "reason": "split each batch to fit in RAM; same update, less memory"
+    }
+  ]
+}

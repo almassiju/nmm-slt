@@ -1,0 +1,22 @@
+{
+  "run": "c5_all_gated_seed2",
+  "split": "dev",
+  "beam": 4,
+  "bleu": 13.379888039481049,
+  "chrf": 34.960664906391784,
+  "bleu_sig": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "chrf_sig": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+  "n": 519,
+  "bleu_precisions": [
+    35.26290400385914,
+    16.894736842105264,
+    10.57710866628064,
+    7.486057486057486
+  ],
+  "bleu_bp": 0.9078833924113554,
+  "gate_mean": {
+    "H": 3.1490402459613136e-09,
+    "O": 0.00013270031384787228,
+    "U": 6.283205986022065e-07
+  }
+}

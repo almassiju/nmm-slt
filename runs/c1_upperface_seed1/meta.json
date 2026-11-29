@@ -1,0 +1,10 @@
+{
+  "run_id": "c1_upperface_seed1@20261111-0752",
+  "code_version": "3b18f31199",
+  "git_commit": "unknown",
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "parameters": 11176012,
+  "train_videos": 7096,
+  "dev_videos": 519
+}

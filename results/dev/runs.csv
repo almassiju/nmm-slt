@@ -1,0 +1,13 @@
+run,config,seed,bleu4,chrf,neg_bleu4,num_bleu4,gate_U,gate_O,gate_H,gate_F
+c0_manual_seed1,c0_manual,1,11.87,34.62,,,,,,
+c0_manual_seed2,c0_manual,2,13.19,35.52,,,,,,
+c0_manual_seed3,c0_manual,3,13.31,35.90,,,,,,
+c1_upperface_seed1,c1_upperface,1,13.25,35.82,,,0.001,,,
+c2_mouth_seed1,c2_mouth,1,12.61,35.47,,,,0.000,,
+c3_headpose_seed1,c3_headpose,1,12.74,35.36,,,,,0.006,
+c4_all_concat_seed1,c4_all_concat,1,13.33,36.79,,,,,,
+c4_all_concat_seed2,c4_all_concat,2,14.30,36.55,,,,,,
+c4_all_concat_seed3,c4_all_concat,3,14.45,37.52,,,,,,
+c5_all_gated_seed1,c5_all_gated,1,13.52,35.95,,,0.000,0.017,0.000,
+c5_all_gated_seed2,c5_all_gated,2,13.38,34.96,,,0.000,0.000,0.000,
+c5_all_gated_seed3,c5_all_gated,3,12.43,34.73,,,0.000,0.000,0.000,

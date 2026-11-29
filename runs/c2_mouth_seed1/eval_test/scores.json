@@ -1,0 +1,36 @@
+{
+  "run": "c2_mouth_seed1",
+  "split": "test",
+  "beam": 4,
+  "bleu": 13.032889986472165,
+  "chrf": 35.98624730104077,
+  "bleu_sig": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "chrf_sig": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+  "n": 642,
+  "bleu_precisions": [
+    34.15699658703072,
+    16.414783779739636,
+    9.766594934613474,
+    6.888888888888889
+  ],
+  "bleu_bp": 0.935166475645494,
+  "gate_mean": {
+    "O": 5.824725041039563e-07
+  },
+  "subset_negation": {
+    "n": 9,
+    "bleu": 1.6405232918196753,
+    "chrf": 21.88875598440532,
+    "gate_mean": {
+      "O": 1.939117563804555e-07
+    }
+  },
+  "subset_numeral": {
+    "n": 97,
+    "bleu": 21.69263378975016,
+    "chrf": 43.93367096227318,
+    "gate_mean": {
+      "O": 6.896260734152131e-07
+    }
+  }
+}

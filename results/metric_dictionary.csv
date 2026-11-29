@@ -1,0 +1,102 @@
+﻿"Column, Metric or Term",Group,Meaning,Unit / Format,Expected Range or Values
+Training Run ID,Identity,Unique ID: run folder name @ start time (YYYYMMDD-HHMM).,text,unique
+Run Folder,Identity,Folder with checkpoints and logs of the run.,path,-
+Run Type,Identity,"Learning-rate tuning, core experiment, extra seed, optional experiment or failed attempt.",text,-
+Training Purpose,Identity,What question the run answers (from the config file comment).,text,-
+Record Created,Identity,When this row was first written.,YYYY-MM-DD HH:MM (local time),-
+Record Last Updated,Identity,When anything in this row last changed.,YYYY-MM-DD HH:MM (local time),-
+Training Start,Training,Start of the run.,YYYY-MM-DD HH:MM (local time),-
+Training End,Training,When the run wrote its DONE file; '-' if not finished.,YYYY-MM-DD HH:MM (local time),-
+"Training Duration (hours, wall clock incl. pauses)",Training,"Sum of all epoch times, including pauses such as laptop sleep.","hours, 2 decimals",>= 0
+"Active Training Time (hours, pauses excluded)",Training,"Same, with paused epochs counted at the median epoch time.","hours, 2 decimals",>= 0
+Training Status,Training,"Completed (DONE file), Running, Interrupted (no progress, no DONE) or Failed.",text,Completed / Running / Interrupted / Failed
+Why Training Stopped,Training,"Early stopping, maximum epochs, still running, or the error.",text,-
+Epochs Completed,Training,Number of finished epochs (rows in log.csv).,count,1 to Maximum Epochs
+Maximum Epochs,Training,Upper limit of epochs (max_epochs).,count,-
+Best Epoch,Training,Epoch with the highest dev BLEU-4; best.pt holds this model.,epoch number,-
+Dataset Name,Dataset,Dataset used.,text,-
+Dataset Version,Dataset,Release of the dataset and split.,text,-
+Dataset Path (video frames),Dataset,Folder with the original video frames.,path,-
+Processed Data Path (landmark features),Dataset,Folder with the landmark streams the model reads.,path,-
+Training Samples (videos),Dataset,Videos (each with one German sentence) used for training.,count,7096
+Validation Samples (dev videos),Dataset,Videos used to choose the best epoch and settings.,count,519
+Test Samples (videos),Dataset,"Held-out videos, decoded once at the end.",count,642
+Split Ratio train / dev / test (%),Dataset,"Share of videos per split (official split, not chosen by us).","percent, 1 decimal",about 85.9 / 6.3 / 7.8
+Task Type,Model,What the model does.,text,-
+Classification or Regression Metrics,Model,"Accuracy, precision, recall, F1, AUC, confusion matrix, MAE, RMSE, R2 are NOT APPLICABLE: the output is a sentence, not a class or a number.",text,NOT APPLICABLE
+Model Name,Model,Configuration name (c0 ... c10).,text,-
+Architecture,Model,Short description of the network.,text,-
+Input Cue Streams,Model,"Which body parts the model sees: M hands+arms, U upper face, O mouth, H head pose, F face without head-pose removal.",text,-
+Fusion Method,Model,"How streams are combined: none (hands only), concat, gated (proposed).",text,none / concat / gated
+Input Features per Frame (number),Model,Numbers per video frame (positions + velocities of all streams); replaces 'number of features'.,count,-
+Output Vocabulary Size (words; replaces number of classes),Model,Words the decoder can output (train words + 4 special tokens).,count,-
+Model Parameters (millions),Model,Trainable weights.,"millions, 2 decimals",-
+Model Version (code fingerprint),Model,Hash of the model/data/training code when the run started; same value = same code.,10 hex characters,-
+PyTorch Version,Model,Library version used.,text,-
+Device,Model,cpu or cuda (GPU).,text,-
+Batch Size (videos),Settings,Videos per training step.,count,-
+Learning Rate,Settings,Peak learning rate after warm-up.,number,-
+Warm-up Steps,Settings,Steps of linearly increasing learning rate.,count,-
+Optimizer,Settings,Optimisation algorithm and schedule.,text,-
+Loss Function,Settings,Training objective.,text,-
+Dropout,Settings,Dropout rate inside the network.,0-1,-
+Cue Dropout,Settings,Chance of switching off each non-manual stream per training sample.,0-1,-
+Random Seed,Settings,Seed for repeatable results.,integer,-
+Beam Size,Settings,Beam width for the final (beam search) decoding.,integer,-
+Final Training Loss (nats per word),Results,Label-smoothed cross-entropy on training data in the last epoch; lower is better.,4 decimals,"finite, decreasing"
+"Best Dev BLEU-4 during Training (greedy, 0-100)",Results,"Highest dev BLEU-4 over epochs, quick greedy decoding.","BLEU points, 2 decimals",see thresholds
+"Dev chrF at Best Epoch (greedy, 0-100)",Results,chrF at that epoch.,"chrF points, 2 decimals",-
+"Last-Epoch Dev BLEU-4 (greedy, 0-100)",Results,Dev BLEU-4 in the last epoch (to see overfitting).,"BLEU points, 2 decimals",-
+"Dev BLEU-4 (beam search, 0-100)",Results,Final dev score with beam search (nmslt.evaluate).,"BLEU points, 2 decimals",see thresholds
+"Dev chrF (beam search, 0-100)",Results,Final dev chrF.,"chrF points, 2 decimals",-
+"Test BLEU-4 (beam search, 0-100)",Results,"Test score, decoded once at the end.","BLEU points, 2 decimals",see thresholds
+"Test chrF (beam search, 0-100)",Results,Test chrF.,"chrF points, 2 decimals",-
+Test BLEU-4 Negation Sentences (0-100),Results,Test BLEU-4 on sentences with a negation word (frozen subset).,BLEU points,-
+Test BLEU-4 Number Sentences (0-100),Results,Test BLEU-4 on sentences with a number (frozen subset).,BLEU points,-
+Mean Gate Upper Face (0-1),Results,"How much of the upper-face information the gated model adds on average (0 = none, 1 = all).",3 decimals,0-1
+Mean Gate Mouth (0-1),Results,Same for the mouth.,3 decimals,0-1
+Mean Gate Head Pose (0-1),Results,Same for head pose.,3 decimals,0-1
+... Checked Value (0-100),Range check,"The value that was range-checked (Dev BLEU-4 uses beam search if available, otherwise the best greedy score).",points,-
+... Expected Minimum,Range check,Lowest acceptable value from configs/report_thresholds.yaml ('-' = none configured).,points,-
+... Expected Maximum,Range check,Above this the result is suspicious (possible leakage or scoring bug).,points,-
+... Within Range (Yes/No),Range check,Yes if minimum <= value <= maximum.,Yes / No / -,-
+... Check Status,Range check,PASS inside the range; WARNING slightly below the minimum or above the maximum; FAIL far below the minimum; NOT APPLICABLE if no range is configured.,status,-
+... Check Explanation,Range check,Why the status was given.,text,-
+Change vs C0 Baseline (dev BLEU-4 points),Range check,Dev BLEU-4 minus the hands-only C0 run with the same seed.,"BLEU points, signed",>= -max_drop_vs_baseline
+Change vs C0 Baseline Status,Range check,"WARNING if clearly below C0 (a valid research result, not an error).",status,-
+Overall Training Status,Verdict,Same as Training Status.,text,-
+Data Quality Status,Verdict,Worst status in data_quality_checks.csv (same for every run on this data).,status,-
+Model Validation Status,Verdict,"Worst status of the validation checks (dev evaluated, scoring setup, gates).",status,-
+Performance Status,Verdict,"Worst status of the performance checks (BLEU-4/chrF ranges, change vs C0).",status,-
+Overfitting Status,Verdict,"Worst status of the overfitting, stability and convergence checks.",status,-
+Overfitting Explanation,Verdict,Dev curve vs training loss in words.,text,-
+Final Result,Verdict,"FAIL if any check failed or a critical data check failed; INCOMPLETE if not finished; NOT EVALUATED without a dev score; WARNING if any warning; else PASS. Data-quality warnings are shown in Data Quality Status, and training pauses (check TR-03) under Main Problems, but neither lowers the Final Result because they do not change the model.",status,-
+Number of Failed Checks,Verdict,Run checks with status FAIL (see metric_checks.csv).,count,0
+Number of Warning Checks,Verdict,Run checks with status WARNING.,count,-
+Main Problems Identified,Verdict,Failed and warning checks in words.,text,-
+Recommended Next Action,Verdict,What to do next with this run.,text,-
+Ready for Further Evaluation (Yes/No),Verdict,Yes if completed without failed checks (tuning runs: No by design).,Yes / No,-
+Related Errors (see training_errors.csv),Verdict,Error IDs belonging to this run.,IDs,-
+Detail Files,Verdict,Where the details are.,paths,-
+Notes,Verdict,"Anything unusual (e.g. seed spread, deleted folder).",text,-
+PASS,Status,All required checks passed.,-,-
+FAIL,Status,One or more requirements failed.,-,-
+WARNING,Status,Needs attention or further investigation.,-,-
+INCOMPLETE,Status,Training or evaluation did not finish.,-,-
+NOT EVALUATED,Status,No valid result available (yet); never filled with an assumed value.,-,-
+NOT APPLICABLE,Status,The check or metric does not apply to this run or task.,-,-
+BLEU-4,Abbreviation,"Bilingual Evaluation Understudy: overlap of 1- to 4-word sequences with the reference sentence (sacreBLEU, corpus level).",0-100,higher is better
+chrF,Abbreviation,"Character n-gram F-score (6-grams, beta 2); kinder to small spelling differences.",0-100,higher is better
+greedy / beam search,Abbreviation,"Greedy picks the most likely word each step (fast, used during training); beam search keeps the best few sentences (final scores).",-,-
+dev / test,Abbreviation,dev = validation set for choosing settings; test = held-out set used once at the end.,-,-
+C0-C10,Abbreviation,"Configurations: C0 hands only, C1-C3 hands + one face cue (gated), C4 all cues concatenated, C5 all cues gated (proposed), C6-C10 optional.",-,-
+M / U / O / H / F,Abbreviation,"Cue streams: hands+arms, upper face, mouth, head pose, face without head-pose removal.",-,-
+nats per word,Abbreviation,Unit of the cross-entropy loss (natural logarithm).,-,-
+Accuracy / Precision / Recall / F1 / Specificity / Sensitivity / AUC-ROC / Confusion matrix,Not applicable,"Classification metrics; the model outputs whole sentences, so there are no classes, true/false positives or ROC curves. BLEU-4 and chrF are the standard translation metrics.",-,NOT APPLICABLE
+MAE / MSE / RMSE / R2,Not applicable,Regression metrics; the model does not predict a number.,-,NOT APPLICABLE
+Training accuracy / train-validation gap,Not applicable,Not computed: BLEU on the training set would need an extra decoding pass; overfitting is judged from the dev curve against the training loss (check OF-01).,-,NOT EVALUATED
+metric_checks.csv,File,"One row per check per run: actual value, expected min/max, within range, status, explanation, correction.",-,-
+data_quality_checks.csv,File,"Checks on the processed dataset (missing/invalid values, duplicates, leakage, detection rates, scaling, outliers).",-,-
+training_errors.csv,File,"Every error and interruption with cause, solution and whether it was resolved. Rows are only added or marked resolved.",-,-
+training_summary.txt,File,The same information in plain sentences.,-,-
+configs/report_thresholds.yaml,File,"All expected ranges and limits, with their sources.",-,-

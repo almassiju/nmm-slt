@@ -1,0 +1,223 @@
+TRAINING SUMMARY - generated 2026-11-29 02:29 by python -m nmslt.report
+==============================================================================
+
+Dataset: RWTH-PHOENIX-Weather-2014T (German Sign Language weather forecasts), v3 (phoenix-2014-T.v3.tar.gz), official train/dev/test split.
+Task: translate sign language videos (as MediaPipe landmarks) into German sentences.
+Main metric: BLEU-4 (0-100, higher is better); also chrF (0-100). Classification and regression
+metrics (accuracy, F1, MAE, ...) do not apply to translation.
+
+Expected dev BLEU-4: at least 9.94 (first published gloss-free result); above 35.0 is suspicious.
+
+RUNS
+------------------------------------------------------------------------------
+* c0_manual_seed1_lr5e-4@20261110-0812  [Learning-rate tuning]
+    purpose : Learning-rate tuning of the C0 baseline on dev (lr = 0.0005)
+    status  : Completed (early stopping: no dev BLEU-4 gain for 10 epochs); 27 epochs, best epoch 17
+    dev     : BLEU-4 11.95 -> PASS (11.95 is within the expected range 9.94-35.0.)
+    test    : BLEU-4 NOT EVALUATED
+    overfit : PASS - Best 11.95 at epoch 17, last 10.97 at epoch 27 while training loss went 1.702 -> 1.404. No clear overfitting.
+    RESULT  : PASS  (0 failed, 0 warning checks)
+    problems: Note - Training pauses (very slow epochs): These epochs took over 5x the median epoch time (5.4 min), usually because the laptop slept or other programs were running. Results are not affected; only the duration is.
+    next    : Compare with the other learning-rate runs; put the best lr in configs/base.yaml.
+
+* c0_manual_seed1_lr1e-4@20261110-2350  [Learning-rate tuning]
+    purpose : Learning-rate tuning of the C0 baseline on dev (lr = 0.0001)
+    status  : Completed (reached the maximum of 30 epochs); 30 epochs, best epoch 24
+    dev     : BLEU-4 11.12 -> PASS (11.12 is within the expected range 9.94-35.0.)
+    test    : BLEU-4 NOT EVALUATED
+    overfit : PASS - Best 11.12 at epoch 24, last 10.61 at epoch 30 while training loss went 2.963 -> 2.727. No clear overfitting.
+    RESULT  : PASS  (0 failed, 0 warning checks)
+    next    : Compare with the other learning-rate runs; put the best lr in configs/base.yaml.
+
+* c0_manual_seed1_lr1e-3@20261111-0316  [Learning-rate tuning]
+    purpose : Learning-rate tuning of the C0 baseline on dev (lr = 0.001)
+    status  : Completed (early stopping: no dev BLEU-4 gain for 10 epochs); 27 epochs, best epoch 17
+    dev     : BLEU-4 12.63 -> PASS (12.63 is within the expected range 9.94-35.0.)
+    test    : BLEU-4 NOT EVALUATED
+    overfit : PASS - Best 12.63 at epoch 17, last 12.03 at epoch 27 while training loss went 1.613 -> 1.378. No clear overfitting.
+    RESULT  : PASS  (0 failed, 0 warning checks)
+    next    : Compare with the other learning-rate runs; put the best lr in configs/base.yaml.
+
+* c0_manual_seed1@20261111-0526  [Core experiment]
+    purpose : C0  baseline: manual stream only
+    status  : Completed (early stopping: no dev BLEU-4 gain for 10 epochs); 27 epochs, best epoch 17
+    dev     : BLEU-4 11.87 -> PASS (11.87 is within the expected range 9.94-35.0.)
+    test    : BLEU-4 13.35
+    overfit : PASS - Best 12.63 at epoch 17, last 12.03 at epoch 27 while training loss went 1.613 -> 1.378. No clear overfitting.
+    RESULT  : PASS  (0 failed, 0 warning checks)
+    problems: Note - Training pauses (very slow epochs): These epochs took over 5x the median epoch time (4.5 min), usually because the laptop slept or other programs were running. Results are not affected; only the duration is.
+    next    : Finished: report the test scores.
+
+* c0_manual_seed2@20261113-0303  [Extra seed (variance)]
+    purpose : C0  baseline: manual stream only
+    status  : Completed (early stopping: no dev BLEU-4 gain for 10 epochs); 24 epochs, best epoch 14
+    dev     : BLEU-4 13.19 -> PASS (13.19 is within the expected range 9.94-35.0.)
+    test    : BLEU-4 12.72
+    overfit : PASS - Best 12.79 at epoch 14, last 12.09 at epoch 24 while training loss went 1.852 -> 1.423. No clear overfitting.
+    RESULT  : PASS  (0 failed, 0 warning checks)
+    next    : Finished: report the test scores.
+
+* c0_manual_seed3@20261117-1425  [Extra seed (variance)]
+    purpose : C0  baseline: manual stream only
+    status  : Completed (reached the maximum of 30 epochs); 30 epochs, best epoch 21
+    dev     : BLEU-4 13.31 -> PASS (13.31 is within the expected range 9.94-35.0.)
+    test    : BLEU-4 13.26
+    overfit : PASS - Best 12.69 at epoch 21, last 12.01 at epoch 30 while training loss went 1.476 -> 1.342. No clear overfitting.
+    RESULT  : PASS  (0 failed, 0 warning checks)
+    problems: Note - Training pauses (very slow epochs): These epochs took over 5x the median epoch time (10.2 min), usually because the laptop slept or other programs were running. Results are not affected; only the duration is.
+    next    : Finished: report the test scores.
+
+* c1_upperface_seed1@20261111-0752  [Core experiment]
+    purpose : C1  what does the upper face add?
+    status  : Completed (early stopping: no dev BLEU-4 gain for 10 epochs); 22 epochs, best epoch 12
+    dev     : BLEU-4 13.25 -> PASS (13.25 is within the expected range 9.94-35.0.)
+    test    : BLEU-4 12.43
+    overfit : PASS - Best 12.43 at epoch 12, last 12.10 at epoch 22 while training loss went 2.130 -> 1.455. No clear overfitting.
+    RESULT  : WARNING  (0 failed, 1 warning checks)
+    problems: Mean gate for upper face: Gate is stuck near 0 or 1: the model ignores this cue or always adds it fully. | Note - Training pauses (very slow epochs): These epochs took over 5x the median epoch time (7.8 min), usually because the laptop slept or other programs were running. Results are not affected; only the duration is.
+    next    : Finished: report the test scores.
+
+* c2_mouth_seed1@20261111-2035  [Core experiment]
+    purpose : C2  what does the mouth add?
+    status  : Completed (reached the maximum of 30 epochs); 30 epochs, best epoch 18
+    dev     : BLEU-4 12.61 -> PASS (12.61 is within the expected range 9.94-35.0.)
+    test    : BLEU-4 13.03
+    overfit : PASS - Best 12.49 at epoch 18, last 11.82 at epoch 30 while training loss went 1.570 -> 1.343. No clear overfitting.
+    RESULT  : WARNING  (0 failed, 1 warning checks)
+    problems: Mean gate for mouth: Gate is stuck near 0 or 1: the model ignores this cue or always adds it fully.
+    next    : Finished: report the test scores.
+
+* c3_headpose_seed1@20261112-0006  [Core experiment]
+    purpose : C3  what does head pose add?
+    status  : Completed (early stopping: no dev BLEU-4 gain for 10 epochs); 21 epochs, best epoch 11
+    dev     : BLEU-4 12.74 -> PASS (12.74 is within the expected range 9.94-35.0.)
+    test    : BLEU-4 13.12
+    overfit : WARNING - Best 12.53 at epoch 11, last 11.52 at epoch 21 while training loss went 2.280 -> 1.470. Training keeps improving but dev gets worse: signs of overfitting. best.pt keeps the best epoch, so results use the best model.
+    RESULT  : WARNING  (0 failed, 2 warning checks)
+    problems: Dev BLEU-4 drop after the best epoch: Best 12.53 at epoch 11, last 11.52 at epoch 21 while training loss went 2.280 -> 1.470. Training keeps improving but dev gets worse: signs of overfitting. best.pt keeps the best epoch, so results use the best model. | Mean gate for head pose: Gate is stuck near 0 or 1: the model ignores this cue or always adds it fully. | Note - Training pauses (very slow epochs): These epochs took over 5x the median epoch time (10.8 min), usually because the laptop slept or other programs were running. Results are not affected; only the duration is.
+    next    : Finished: report the test scores.
+
+* c4_all_concat_seed1@20261112-1939  [Core experiment]
+    purpose : C4  all cues, simple concatenation (baseline fusion)
+    status  : Completed (early stopping: no dev BLEU-4 gain for 10 epochs); 26 epochs, best epoch 16
+    dev     : BLEU-4 13.33 -> PASS (13.33 is within the expected range 9.94-35.0.)
+    test    : BLEU-4 14.24
+    overfit : PASS - Best 13.47 at epoch 16, last 12.61 at epoch 26 while training loss went 1.811 -> 1.440. No clear overfitting.
+    RESULT  : PASS  (0 failed, 0 warning checks)
+    next    : Finished: report the test scores.
+
+* c5_all_gated_seed1@20261112-2307  [Core experiment]
+    purpose : C5  all cues, proposed cue-gated fusion Memory: on the 8 GB laptop C5 ran out of RAM from C5 seed 2 epoch 18 on. Each batch of 32 is processed as 2 parts of 16 with gradients added (same update as batch 32; see nmslt/train.py).
+    status  : Completed (early stopping: no dev BLEU-4 gain for 10 epochs); 28 epochs, best epoch 18
+    dev     : BLEU-4 13.52 -> PASS (13.52 is within the expected range 9.94-35.0.)
+    test    : BLEU-4 12.78
+    overfit : PASS - Best 12.59 at epoch 18, last 12.22 at epoch 28 while training loss went 1.568 -> 1.365. No clear overfitting.
+    RESULT  : WARNING  (0 failed, 3 warning checks)
+    problems: Mean gate for head pose: Gate is stuck near 0 or 1: the model ignores this cue or always adds it fully. | Mean gate for mouth: Gate is stuck near 0 or 1: the model ignores this cue or always adds it fully. | Mean gate for upper face: Gate is stuck near 0 or 1: the model ignores this cue or always adds it fully.
+    next    : Finished: report the test scores.
+
+* c5_all_gated_seed2@20261113-0504  [Extra seed (variance)]
+    purpose : C5  all cues, proposed cue-gated fusion Memory: on the 8 GB laptop C5 ran out of RAM from C5 seed 2 epoch 18 on. Each batch of 32 is processed as 2 parts of 16 with gradients added (same update as batch 32; see nmslt/train.py).
+    status  : Completed (early stopping: no dev BLEU-4 gain for 10 epochs); 20 epochs, best epoch 10
+    dev     : BLEU-4 13.38 -> PASS (13.38 is within the expected range 9.94-35.0.)
+    test    : BLEU-4 12.94
+    overfit : WARNING - Best 13.01 at epoch 10, last 11.41 at epoch 20 while training loss went 2.509 -> 1.504. Training keeps improving but dev gets worse: signs of overfitting. best.pt keeps the best epoch, so results use the best model.
+    RESULT  : WARNING  (0 failed, 4 warning checks)
+    problems: Dev BLEU-4 drop after the best epoch: Best 13.01 at epoch 10, last 11.41 at epoch 20 while training loss went 2.509 -> 1.504. Training keeps improving but dev gets worse: signs of overfitting. best.pt keeps the best epoch, so results use the best model. | Mean gate for head pose: Gate is stuck near 0 or 1: the model ignores this cue or always adds it fully. | Mean gate for mouth: Gate is stuck near 0 or 1: the model ignores this cue or always adds it fully. | Mean gate for upper face: Gate is stuck near 0 or 1: the model ignores this cue or always adds it fully.
+    next    : Finished: report the test scores.
+
+* c5_all_gated_seed3@20261118-1852  [Extra seed (variance)]
+    purpose : C5  all cues, proposed cue-gated fusion Memory: on the 8 GB laptop C5 ran out of RAM from C5 seed 2 epoch 18 on. Each batch of 32 is processed as 2 parts of 16 with gradients added (same update as batch 32; see nmslt/train.py).
+    status  : Completed (early stopping: no dev BLEU-4 gain for 10 epochs); 27 epochs, best epoch 17
+    dev     : BLEU-4 12.43 -> PASS (12.43 is within the expected range 9.94-35.0.)
+    test    : BLEU-4 13.39
+    overfit : PASS - Best 12.46 at epoch 17, last 12.32 at epoch 27 while training loss went 1.619 -> 1.379. No clear overfitting.
+    RESULT  : WARNING  (0 failed, 3 warning checks)
+    problems: Mean gate for head pose: Gate is stuck near 0 or 1: the model ignores this cue or always adds it fully. | Mean gate for mouth: Gate is stuck near 0 or 1: the model ignores this cue or always adds it fully. | Mean gate for upper face: Gate is stuck near 0 or 1: the model ignores this cue or always adds it fully.
+    next    : Finished: report the test scores.
+
+* c4_all_concat_seed2@20261128-1045  [Extra seed (variance)]
+    purpose : C4  all cues, simple concatenation (baseline fusion)
+    status  : Completed (early stopping: no dev BLEU-4 gain for 10 epochs); 23 epochs, best epoch 13
+    dev     : BLEU-4 14.30 -> PASS (14.3 is within the expected range 9.94-35.0.)
+    test    : BLEU-4 14.31
+    overfit : PASS - Best 13.48 at epoch 13, last 13.34 at epoch 23 while training loss went 2.147 -> 1.498. No clear overfitting.
+    RESULT  : PASS  (0 failed, 0 warning checks)
+    problems: Note - Training pauses (very slow epochs): These epochs took over 5x the median epoch time (8.2 min), usually because the laptop slept or other programs were running. Results are not affected; only the duration is.
+    next    : Finished: report the test scores.
+
+* c4_all_concat_seed3@20261128-2341  [Extra seed (variance)]
+    purpose : C4  all cues, simple concatenation (baseline fusion)
+    status  : Completed (early stopping: no dev BLEU-4 gain for 10 epochs); 22 epochs, best epoch 12
+    dev     : BLEU-4 14.45 -> PASS (14.45 is within the expected range 9.94-35.0.)
+    test    : BLEU-4 15.14
+    overfit : PASS - Best 13.65 at epoch 12, last 12.83 at epoch 22 while training loss went 2.282 -> 1.520. No clear overfitting.
+    RESULT  : PASS  (0 failed, 0 warning checks)
+    next    : Finished: report the test scores.
+
+* c0_manual_seed1_lr5e-4@20261110-0804  [Failed attempt]
+    purpose : -
+    status  : Failed (DataLoader out of memory: DataLoader worker processes ran out of memory (num_workers: 2); the run was stopped in its first epoch); - epochs, best epoch -
+    RESULT  : FAIL  (1 failed, 0 warning checks)
+    problems: Each DataLoader worker copies the dataset; not enough RAM with other programs open.
+    next    : Set num_workers: 0 in configs/base.yaml and restart the run.
+
+Best learning rate so far: 0.001 (dev BLEU-4 12.63, greedy).
+
+DATA QUALITY
+------------------------------------------------------------------------------
+  PASS           Number of videos per split: train 7096 / dev 519 / test 642
+  PASS           Missing target sentences (labels): 0 empty sentences
+  PASS           Duplicate records (same video twice in a split): train 0 / dev 0 / test 0
+  PASS           Train/dev/test overlap (data leakage, same video in two splits): train-dev 0, train-test 0, dev-test 0
+  PASS           Test sentences that also occur word for word in train: 32 of 642 (5.0%)
+  PASS           Unknown words in dev/test references (not in the training vocabulary): dev 0.84%, test 0.77%
+  NOT APPLICABLE Class imbalance: not applicable
+  PASS           Videos without extracted landmarks: 0 of 8257
+  PASS           Missing values (NaN) in landmark features: 0 of 356,955,750 values
+  PASS           Infinite values in landmark features: 0 of 356,955,750 values
+  PASS           Data types of stored features: all float16/float32, mask uint8
+  PASS           Very short videos: 0 videos under 8 frames
+  PASS           Outliers in landmark features: 0 values (0.0000%) beyond 20.0 shoulder widths
+  WARNING        Detection rate: left hand: train 75.9% / dev 75.2% / test 73.2%
+  WARNING        Detection rate: right hand: train 81.0% / dev 80.4% / test 80.5%
+  PASS           Detection rate: face: train 96.2% / dev 96.4% / test 95.6%
+  PASS           Detection rate: pose: train 100.0% / dev 100.0% / test 100.0%
+  WARNING        Data-quality gate (visual check of landmarks): Upper face (U): 98% PASS; Mouth (O): 98% PASS; Hands (M): 74% FAIL; Head pose (H): rate 96.4% PASS
+  PASS           Feature scaling (standardisation): mean/std stored for streams F, H, M, O, U; 0 invalid std arrays
+  PASS           Preprocessing status: done: raw landmarks, cue streams, sentences and vocabulary, frozen test subsets, statistics, gate decision
+
+ERRORS AND INTERRUPTIONS
+------------------------------------------------------------------------------
+  E-001 2026-11-09 20:49 [setup] OSError - resolved: Yes. Installed with TEMP/TMP on E: and --no-cache-dir.
+  E-002 2026-11-09 21:36 [dataset download] curl exit 56 - resolved: Yes. Download completed with the resume loop (41.7 GB archive).
+  E-003 2026-11-10 03:03 [landmark extraction] cv2.error (OutOfMemoryError) - resolved: Yes. Re-ran with 3 workers in a retry loop; all 8,257 videos extracted.
+  E-004 2026-11-10 03:21 [landmark extraction] OpenBLAS memory error - resolved: Yes. Fixed by OPENBLAS_NUM_THREADS=1 and 3 workers.
+  E-005 2026-11-10 08:11 [training] DataLoader out of memory - resolved: Yes. Run folder deleted; restarted with num_workers 0 as c0_manual_seed1_lr5e-4@20261110-0812, which completed.
+  E-006 2026-11-10 08:11 [data-quality gate (contact sheet)] numpy ArrayMemoryError - resolved: Yes. Rerun after closing Chrome, Edge and other apps (free memory 0.5 GB -> 4.5 GB).
+  E-007 2026-11-10 21:54 [training] Paused (system sleep) - resolved: Yes. Process continued by itself after wake-up; sleep disabled on AC. Scores are not affected, only the duration.
+  E-008 2026-11-11 18:45 [training] RuntimeError - resolved: Yes. The run was resumed and completed (2026-11-11 20:33).
+  E-009 2026-11-14 10:43 [training] RuntimeError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-010 2026-11-14 10:47 [training] OSError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-011 2026-11-14 10:49 [training] RuntimeError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-012 2026-11-14 10:50 [training] OSError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-013 2026-11-14 10:52 [training] OSError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-014 2026-11-14 10:53 [training] OSError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-015 2026-11-14 10:55 [training] OSError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-016 2026-11-14 10:56 [training] OSError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-017 2026-11-14 10:58 [training] OSError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-018 2026-11-14 10:59 [training] OSError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-019 2026-11-14 11:01 [training] OSError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-020 2026-11-14 11:04 [training] OSError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-021 2026-11-14 17:39 [training] RuntimeError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-022 2026-11-14 17:39 [training] Interrupted - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-023 2026-11-16 20:24 [training] RuntimeError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-024 2026-11-16 20:28 [training] RuntimeError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+  E-025 2026-11-17 07:36 [training] RuntimeError - resolved: Yes. The run was resumed and completed (2026-11-17 14:21).
+
+STATUS MEANINGS
+------------------------------------------------------------------------------
+  PASS = all required checks passed; WARNING = needs attention; FAIL = a requirement failed;
+  INCOMPLETE = training or evaluation not finished; NOT EVALUATED = no valid result yet;
+  NOT APPLICABLE = the check does not apply to this run.
+  Column meanings: results/metric_dictionary.csv.

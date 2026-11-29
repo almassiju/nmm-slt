@@ -1,0 +1,20 @@
+{
+  "run": "c3_headpose_seed1",
+  "split": "dev",
+  "beam": 4,
+  "bleu": 12.737075656984288,
+  "chrf": 35.36440313020564,
+  "bleu_sig": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "chrf_sig": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+  "n": 519,
+  "bleu_precisions": [
+    33.94965817277812,
+    15.835727564644245,
+    9.59614672100778,
+    6.4767370362779255
+  ],
+  "bleu_bp": 0.9420806542778153,
+  "gate_mean": {
+    "H": 0.006241895545593923
+  }
+}

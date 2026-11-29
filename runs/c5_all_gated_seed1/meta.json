@@ -1,0 +1,10 @@
+{
+  "run_id": "c5_all_gated_seed1@20261112-2307",
+  "code_version": "3b18f31199",
+  "git_commit": "unknown",
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "parameters": 14661710,
+  "train_videos": 7096,
+  "dev_videos": 519
+}

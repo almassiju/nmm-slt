@@ -1,0 +1,4 @@
+split,left_hand_pct,right_hand_pct,face_pct,pose_pct,source
+train,75.9,81.0,96.2,100.0,results/data_quality_checks.csv DQ-14..17 (2026-11-11 01:23)
+dev,75.2,80.4,96.4,100.0,results/data_quality_checks.csv DQ-14..17 (2026-11-11 01:23)
+test,73.2,80.5,95.6,100.0,results/data_quality_checks.csv DQ-14..17 (2026-11-11 01:23)

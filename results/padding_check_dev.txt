@@ -1,0 +1,16 @@
+Padding-dependence check (dev only; test was NOT re-decoded). Produced 2026-11-29 about 02:38 by
+python -I scripts/padding_check.py c0_manual_seed1 c4_all_concat_seed1 c5_all_gated_seed1
+
+Each run's best.pt decodes dev (beam 4) one video at a time (batch size 1) and is compared with
+runs/<run>/eval_dev/hyp.txt, which nmslt.evaluate produced with eval_batch_size 64.
+
+c0_manual_seed1: dev sentences with a different output = 270/519 (52.0%); dev BLEU-4 batch64 11.87 vs batch1 11.83; chrF 34.62 vs 34.34
+c4_all_concat_seed1: dev sentences with a different output = 251/519 (48.4%); dev BLEU-4 batch64 13.33 vs batch1 13.59; chrF 36.79 vs 36.97
+c5_all_gated_seed1: dev sentences with a different output = 320/519 (61.7%); dev BLEU-4 batch64 13.52 vs batch1 13.64; chrF 35.95 vs 36.11
+
+Cause: nmslt/model.py StreamEncoder.forward. Padded (all-zero) frames pass through Linear + LayerNorm + GELU and
+become non-zero before conv1/conv2 (kernel 5), so the last frames of a shorter video see padding values instead
+of zeros. The output of a video therefore depends on the length of the other videos in its batch.
+All reported scores were produced with the same fixed batches (evaluate.py, batch 64, dataset order), so they are
+deterministic and reproducible; corpus BLEU-4 moves by at most 0.26 here and the C4 > C0 gap holds either way.
+Possible fix for future work (needs retraining): zero the padded frames after self.inp and after each conv.

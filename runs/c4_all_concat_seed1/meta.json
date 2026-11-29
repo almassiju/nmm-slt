@@ -1,0 +1,10 @@
+{
+  "run_id": "c4_all_concat_seed1@20261112-1939",
+  "code_version": "3b18f31199",
+  "git_commit": "unknown",
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "parameters": 14133067,
+  "train_videos": 7096,
+  "dev_videos": 519
+}

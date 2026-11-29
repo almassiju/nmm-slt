@@ -1,0 +1,27 @@
+{
+  "run": "c0_manual_seed1",
+  "split": "test",
+  "beam": 4,
+  "bleu": 13.345400441398,
+  "chrf": 36.08584289006955,
+  "bleu_sig": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "chrf_sig": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+  "n": 642,
+  "bleu_precisions": [
+    33.839190628328005,
+    16.0844250363901,
+    9.714193962748876,
+    7.0533476548514145
+  ],
+  "bleu_bp": 0.9603393344425709,
+  "subset_negation": {
+    "n": 9,
+    "bleu": 2.9922049688888657,
+    "chrf": 20.2988022228007
+  },
+  "subset_numeral": {
+    "n": 97,
+    "bleu": 23.204093123544208,
+    "chrf": 44.59033052731879
+  }
+}

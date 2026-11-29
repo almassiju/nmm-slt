@@ -1,0 +1,10 @@
+{
+  "run_id": "c0_manual_seed1_lr1e-3@20261111-0316",
+  "code_version": "3b18f31199",
+  "git_commit": "unknown",
+  "torch": "2.15.0+cpu",
+  "device": "cpu",
+  "parameters": 9373259,
+  "train_videos": 7096,
+  "dev_videos": 519
+}
