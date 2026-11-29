@@ -125,9 +125,8 @@ def main(argv=None) -> None:
     opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
     sched = torch.optim.lr_scheduler.LambdaLR(opt, partial(lr_lambda, warmup=cfg["warmup_steps"]))
     crit = nn.CrossEntropyLoss(ignore_index=vocab.pad, label_smoothing=cfg["label_smoothing"])
-    # accum_steps > 1: each batch is processed in that many parts and the gradients are added up.
-    # The summed loss is divided by the token count of the WHOLE batch, so every update equals the
-    # full-batch update (up to rounding and dropout randomness) while needing less memory.
+    # accum_steps > 1 splits each batch to save memory; dividing the summed loss by the whole batch's
+    # token count keeps every update equal to the full-batch update.
     accum = int(cfg.get("accum_steps", 1))
     crit_sum = nn.CrossEntropyLoss(ignore_index=vocab.pad, label_smoothing=cfg["label_smoothing"],
                                    reduction="sum")

@@ -1,4 +1,4 @@
-﻿# Shared settings for every configuration (proposed experimental settings).
+# Shared settings for every configuration (proposed experimental settings).
 # Tune ONLY on dev with c0 (e.g. --lr), then freeze this file for all runs.
 d_model: 256
 heads: 4

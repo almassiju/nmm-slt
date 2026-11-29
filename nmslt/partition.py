@@ -136,7 +136,6 @@ def compute_mean_face(files: list[Path], max_frames: int = 50000, seed: int = 0)
     return mu.astype(np.float32)
 
 
-# streams
 def make_streams(raw: dict, mu: np.ndarray) -> dict:
     n = normalise(raw)
     T = len(n["mask"])

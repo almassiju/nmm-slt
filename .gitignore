@@ -43,6 +43,21 @@ my_picks.txt
 status_report*.md
 /term2/
 
+# temp, backup and build files
+*.tmp
+*.bak
+*.old
+*.orig
+*.swp
+*~
+build/
+dist/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
 # editor / OS
 .vscode/
 .idea/

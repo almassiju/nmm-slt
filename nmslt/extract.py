@@ -37,7 +37,6 @@ SPLITS = ("train", "dev", "test")
 _FRAME_RE = re.compile(r"/(train|dev|test)/([^/]+)/(?:.*/)?([^/]+\.png)$")
 
 
-# landmarker
 def make_landmarker(model_path: str, mode: str = "video"):
     """Create a MediaPipe Tasks HolisticLandmarker (the legacy mp.solutions API is gone)."""
     from mediapipe.tasks import python as mp_python
@@ -263,7 +262,6 @@ def run_archive_mode(args) -> None:
     print(f"done: {counts} videos, {n_frames} frames in {(time.time()-t0)/60:.1f} min")
 
 
-# main
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     src = ap.add_mutually_exclusive_group(required=True)
