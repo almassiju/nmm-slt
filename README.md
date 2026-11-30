@@ -390,7 +390,7 @@ Status on our laptop (Windows 11, Python 3.12, CPU only, 8 GB RAM):
 | Unit tests (Procrustes, shapes, residual gate, overfit, metrics, bootstrap, vocab, report, gradient accumulation) | pass (15/15) |
 | text → partition → train → resume → evaluate → stats → demo | pass end to end on synthetic data (`smoke_test.py`) |
 | MediaPipe landmarks on PHOENIX-2014-T | all 8,257 videos (447,927 frames); detected in hands 73–81%, face 96%, pose 100% of frames |
-| Data-quality gate (100 dev frames) | upper face and mouth pass (98%), hands 74% (motion blur); see `results/gate_decision.md`. The visual check was done by an AI assistant, not by two people: re-check the images in `data/gate/dev/` by hand |
+| Data-quality gate (100 dev frames) | upper face and mouth pass (98%), hands 74% (motion blur); see `results/gate_decision.md`. The frames were labelled by an AI assistant; the team reviewed the images and confirmed the labels, but did not label them independently |
 | Leakage check | pass: no video name in two splits |
 | English line (opus-mt-de-en) | works; downloaded once (about 570 MB), then offline |
 | `demo.py` and live demo window (real test video, landmarks, German + English) | work with a trained C0 checkpoint; rendered to MP4 with `--save ... --no_window` |

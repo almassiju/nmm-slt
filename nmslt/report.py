@@ -346,16 +346,22 @@ def data_quality_checks(data: Path, th: dict) -> list[dict]:
             if len(cells) == 4 and cells[3] in ("PASS", "FAIL"):
                 dec[cells[0]] = f"{cells[2]} {cells[3]}"
         failed = [k for k, v in dec.items() if v.endswith("FAIL")]
-        by_ai = cl.exists() and "checked by AI" in cl.read_text(encoding="utf-8")
+        cl_txt = cl.read_text(encoding="utf-8") if cl.exists() else ""
+        by_ai = "checked by AI" in cl_txt
+        reviewed = by_ai and "reviewed by team" in cl_txt
         st = WARN if failed or by_ai else PASS
         expl = "Visual check of 100 dev frames (results/gate_decision.md)."
         if failed:
             expl += f" Failed: {', '.join(failed)}; the project continued and reports it as a limitation."
-        if by_ai:
+        if reviewed:
+            expl += (" The frames were labelled by an AI assistant; the team reviewed the images and confirmed"
+                     " the labels, but did not label them independently.")
+        elif by_ai:
             expl += " The frames were checked by an AI assistant, not by two people."
         add("DQ-18", "Data-quality gate (visual check of landmarks)", "Label validation",
             "; ".join(f"{k}: {v}" for k, v in dec.items()), "every cue PASS, checked by two people", st, False, expl,
-            "Re-check the images in data/gate/dev/ by hand and re-run nmslt.gate --decide." if by_ai else "-")
+            "Re-check the images in data/gate/dev/ by hand and re-run nmslt.gate --decide."
+            if by_ai and not reviewed else "-")
     else:
         add("DQ-18", "Data-quality gate (visual check of landmarks)", "Label validation", "not run",
             "every cue PASS", NOT_EVAL, False, "results/gate_decision.md does not exist.",
